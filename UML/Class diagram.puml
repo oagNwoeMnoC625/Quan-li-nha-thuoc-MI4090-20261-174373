@@ -1,4 +1,4 @@
-@startuml
+@startuml Class_Diagram
 skinparam classAttributeIconSize 0
 skinparam linetype ortho
 skinparam shadowing false
