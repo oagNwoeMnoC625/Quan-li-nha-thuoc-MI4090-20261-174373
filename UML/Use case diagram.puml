@@ -1,0 +1,55 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Dược sĩ\n(Nhân viên)" as Pharmacist
+actor "Bệnh nhân\n(Khách hàng)" as Patient
+actor "Nhà cung cấp" as Supplier
+
+rectangle "Hệ thống Quản lý Nhà thuốc (Pharmacy Management System)" {
+  usecase "UC01: Tra cứu thông tin\nthuốc & giá bán" as UC01
+  usecase "UC02: Xuất trình đơn thuốc\nbác sĩ" as UC02
+  usecase "UC03: Bán thuốc &\nLập hóa đơn (SalesInvoice)" as UC03
+  usecase "UC04: Phân bổ lô xuất kho\ntheo FEFO (Inventory)" as UC04
+  usecase "UC05: Xác thực đơn thuốc\n(Prescription)" as UC05
+  usecase "UC06: Áp dụng chiết khấu /\nBảo hiểm y tế" as UC06
+
+  usecase "UC07: Nhập lô thuốc mới\n(BatchLot)" as UC07
+  usecase "UC08: Kiểm tra giấy phép NCC\n& hạn dùng tối thiểu" as UC08
+  usecase "UC09: Giám sát hạn sử dụng\n& Cảnh báo (ExpiryAlert)" as UC09
+  usecase "UC10: Cách ly lô thuốc &\nTruy xuất hóa đơn" as UC10
+  usecase "UC11: Quản lý danh mục thuốc\n& Báo cáo tồn kho" as UC11
+
+  usecase "UC12: Cập nhật hồ sơ pháp lý\n& Bảng giá sỉ" as UC12
+  usecase "UC13: Phát thông báo thu hồi\nlô thuốc lỗi" as UC13
+}
+
+' Tương tác Bệnh nhân
+Patient -- UC01
+Patient -- UC02
+Patient -- UC03
+
+' Tương tác Dược sĩ
+Pharmacist -- UC01
+Pharmacist -- UC03
+Pharmacist -- UC07
+Pharmacist -- UC09
+Pharmacist -- UC10
+Pharmacist -- UC11
+
+' Tương tác Nhà cung cấp
+UC07 -- Supplier
+UC12 -- Supplier
+UC13 -- Supplier
+
+' Quan hệ Include
+UC03 ..> UC04 : <<include>>
+UC07 ..> UC08 : <<include>>
+
+' Quan hệ Extend
+UC05 ..> UC03 : <<extend>>\n[Có thuốc kê đơn]
+UC06 ..> UC03 : <<extend>>\n[Có BHYT / Thành viên]
+UC10 ..> UC09 : <<extend>>\n[Phát hiện lô EXPIRED]
+UC10 ..> UC13 : <<extend>>\n[Nhận lệnh thu hồi]
+@enduml

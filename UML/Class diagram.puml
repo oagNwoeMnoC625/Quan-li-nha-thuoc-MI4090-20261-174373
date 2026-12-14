@@ -1,0 +1,255 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+' ==========================================
+' TẦNG 1: GIAO DIỆN & ĐIỀU PHỐI (UI LAYER)
+' ==========================================
+package "com.pharmacy.ui" #F4F7FA {
+  class ConsoleUI {
+    - controller : PharmacyController
+    - scanner : Scanner
+    + start() : void
+    - renderMenu() : void
+  }
+
+  class PharmacyController {
+    - inventoryService : InventoryService
+    - salesService : SalesService
+    + handleReceiveBatch(...) : String
+    + handleCreateInvoice(...) : String
+    + handleExpiryScan() : String
+    + handleQuarantineBatch(batchNo : String) : String
+  }
+
+  ConsoleUI "1" --> "1" PharmacyController
+}
+
+' ==========================================
+' TẦNG 2: NGHIỆP VỤ (SERVICE LAYER)
+' ==========================================
+package "com.pharmacy.service" #F3FAF5 {
+  class InventoryService {
+    - batchRepo : BatchRepository
+    - allocationStrategy : StockAllocationStrategy
+    - alertManager : ExpiryAlertManager
+    - config : AppConfig
+    + receiveBatchLot(lot : BatchLot, today : LocalDate) : void
+    + allocateAndDeduct(med : Medicine, qty : int, today : LocalDate) : Map<BatchLot, Integer>
+    + scanExpiringBatches(today : LocalDate) : int
+    + quarantineBatch(batchNumber : String) : void
+  }
+
+  class SalesService {
+    - inventoryService : InventoryService
+    - invoiceRepo : InvoiceRepository
+    + createInvoice(p : Pharmacist, rx : Prescription, cart : Map<Medicine, Integer>, pricing : PricingStrategy, today : LocalDate) : SalesInvoice
+  }
+}
+
+' ==========================================
+' TẦNG 3: MÔ HÌNH MIỀN & PATTERNS (DOMAIN)
+' ==========================================
+package "com.pharmacy.domain.model" #FFFDF5 {
+  abstract class Medicine {
+    - medicineId : String
+    - name : String
+    - activeIngredient : String
+    - unitPrice : double
+    - minStockThreshold : int
+    + {abstract} validateSale(rx : Prescription, qty : int, today : LocalDate) : void
+    + setUnitPrice(newPrice : double) : void
+  }
+
+  class PrescriptionMedicine {
+    - restrictedLevel : String
+    - requiresDoctorSignature : boolean
+    + validateSale(rx : Prescription, qty : int, today : LocalDate) : void
+  }
+
+  class OTCMedicine {
+    - maxQtyPerTransaction : int
+    + validateSale(rx : Prescription, qty : int, today : LocalDate) : void
+  }
+
+  class Supplier {
+    - supplierId : String
+    - name : String
+    - licenseNumber : String
+    - contactPhone : String
+    - licenseActive : boolean
+    + isLicenseActive() : boolean
+  }
+
+  enum BatchStatus {
+    AVAILABLE
+    NEAR_EXPIRY
+    EXPIRED
+    QUARANTINED
+    DEPLETED
+  }
+
+  class BatchLot {
+    - batchNumber : String
+    - medicine : Medicine
+    - supplier : Supplier
+    - expiryDate : LocalDate
+    - quantityAvailable : int
+    - importPrice : double
+    - status : BatchStatus
+    + isSellable(today : LocalDate) : boolean
+    + deductStock(qty : int, today : LocalDate) : void
+    + evaluateExpiry(today : LocalDate, warnDays : int) : AlertType
+    + quarantine() : void
+  }
+
+  class Patient {
+    - patientId : String
+    - fullName : String
+    - phoneNumber : String
+    - insuranceCode : String
+    - allergyNotes : String
+    + hasValidInsurance() : boolean
+  }
+
+  class Pharmacist {
+    - staffId : String
+    - fullName : String
+    - licenseCode : String
+    + getDisplaySignature() : String
+  }
+
+  class Prescription {
+    - prescriptionId : String
+    - patient : Patient
+    - doctorLicense : String
+    - issuedDate : LocalDate
+    - validUntil : LocalDate
+    - prescribedMedIds : Set<String>
+    - dispensed : boolean
+    + isValid(today : LocalDate) : boolean
+    + containsMedicine(medId : String) : boolean
+    + markAsDispensed() : void
+  }
+
+  class SalesInvoice {
+    - invoiceId : String
+    - createdAt : LocalDateTime
+    - pharmacist : Pharmacist
+    - patient : Patient
+    - prescription : Prescription
+    - items : List<InvoiceItem>
+    - totalAmount : double
+    + containsBatch(batchNo : String) : boolean
+    + getItems() : List<InvoiceItem>
+  }
+
+  class "SalesInvoice.Builder" as InvoiceBuilder {
+    - invoiceId : String
+    - pharmacist : Pharmacist
+    - prescription : Prescription
+    - pricingStrategy : PricingStrategy
+    - items : List<InvoiceItem>
+    + withPrescription(rx : Prescription) : Builder
+    + withPricingStrategy(s : PricingStrategy) : Builder
+    + addItem(lot : BatchLot, qty : int) : Builder
+    + build() : SalesInvoice
+  }
+
+  class InvoiceItem {
+    - batchLot : BatchLot
+    - quantity : int
+    - unitPrice : double
+    + getSubTotal() : double
+  }
+
+  ' Quan hệ trong Domain Model
+  Medicine <|-- PrescriptionMedicine
+  Medicine <|-- OTCMedicine
+  BatchLot "*" --> "1" Medicine
+  BatchLot "*" --> "1" Supplier
+  BatchLot "*" --> "1" BatchStatus
+  Prescription "*" o-- "1" Patient
+  SalesInvoice "1" *-- "1..*" InvoiceItem
+  SalesInvoice +-- InvoiceBuilder
+  InvoiceItem "*" --> "1" BatchLot : truy xuất lô
+  SalesInvoice "*" --> "1" Pharmacist
+  SalesInvoice "*" --> "0..1" Patient
+  SalesInvoice "*" --> "0..1" Prescription
+}
+
+package "com.pharmacy.domain.pattern" #FDF6FA {
+  interface StockAllocationStrategy {
+    + allocate(lots : List<BatchLot>, qty : int, today : LocalDate) : Map<BatchLot, Integer>
+  }
+  class FEFOStrategy
+  class FIFOStrategy
+
+  interface PricingStrategy {
+    + calculateTotal(items : List<InvoiceItem>) : double
+  }
+  class StandardPricing
+  class InsurancePricing {
+    - coverageRate : double
+  }
+
+  interface ExpiryObserver {
+    + onExpiryAlert(event : ExpiryAlertEvent) : void
+  }
+  class ExpiryAlertManager {
+    - observers : List<ExpiryObserver>
+    + subscribe(obs : ExpiryObserver) : void
+    + notifyAll(event : ExpiryAlertEvent) : void
+  }
+  class ConsoleAlertObserver
+  class AutoQuarantineObserver
+
+  StockAllocationStrategy <|.. FEFOStrategy
+  StockAllocationStrategy <|.. FIFOStrategy
+  PricingStrategy <|.. StandardPricing
+  PricingStrategy <|.. InsurancePricing
+  ExpiryObserver <|.. ConsoleAlertObserver
+  ExpiryObserver <|.. AutoQuarantineObserver
+  ExpiryAlertManager "1" o-- "0..*" ExpiryObserver
+}
+
+' ==========================================
+' TẦNG 4: LƯU TRỮ DỮ LIỆU (REPOSITORY LAYER)
+' ==========================================
+package "com.pharmacy.repository" #F7F7F7 {
+  interface BatchRepository {
+    + save(lot : BatchLot) : void
+    + findByBatchNumber(batchNo : String) : Optional<BatchLot>
+    + findByMedicineId(medId : String) : List<BatchLot>
+    + findAll() : List<BatchLot>
+  }
+  class CsvBatchRepository
+
+  interface InvoiceRepository {
+    + save(invoice : SalesInvoice) : void
+    + findByBatchNumber(batchNo : String) : List<SalesInvoice>
+  }
+  class CsvInvoiceRepository
+
+  BatchRepository <|.. CsvBatchRepository
+  InvoiceRepository <|.. CsvInvoiceRepository
+}
+
+' ==========================================
+' LIÊN KẾT XUYÊN TẦNG (LAYER DEPENDENCIES)
+' ==========================================
+PharmacyController --> InventoryService
+PharmacyController --> SalesService
+
+InventoryService --> BatchRepository
+InventoryService --> StockAllocationStrategy
+InventoryService --> ExpiryAlertManager
+InventoryService ..> BatchLot : quản lý
+
+SalesService --> InventoryService
+SalesService --> InvoiceRepository
+SalesService ..> PricingStrategy : áp dụng
+SalesService ..> InvoiceBuilder : khởi tạo
+@enduml
