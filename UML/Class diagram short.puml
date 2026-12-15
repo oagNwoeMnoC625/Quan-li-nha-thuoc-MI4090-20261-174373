@@ -1,0 +1,145 @@
+@startuml Class_Diagram
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+' ==========================================
+' TẦNG 1: GIAO DIỆN & ĐIỀU PHỐI (UI LAYER)
+' ==========================================
+package "com.pharmacy.ui" #F4F7FA {
+  class ConsoleUI {
+  }
+
+  class PharmacyController {
+  }
+
+  ConsoleUI "1" --> "1" PharmacyController
+}
+
+' ==========================================
+' TẦNG 2: NGHIỆP VỤ (SERVICE LAYER)
+' ==========================================
+package "com.pharmacy.service" #F3FAF5 {
+  class InventoryService {
+  }
+
+  class SalesService {
+  }
+}
+
+' ==========================================
+' TẦNG 3: MÔ HÌNH MIỀN & PATTERNS (DOMAIN)
+' ==========================================
+package "com.pharmacy.domain.model" #FFFDF5 {
+  abstract class Medicine {
+  }
+
+  class PrescriptionMedicine {
+  }
+
+  class OTCMedicine {
+  }
+
+  class Supplier {
+  }
+
+  enum BatchStatus {
+  }
+
+  class BatchLot {
+  }
+
+  class Patient {
+  }
+
+  class Pharmacist {
+  }
+
+  class Prescription {
+  }
+
+  class SalesInvoice {
+  }
+
+  class "SalesInvoice.Builder" as InvoiceBuilder {
+  }
+
+  class InvoiceItem {
+  }
+
+  ' Quan hệ trong Domain Model
+  Medicine <|-- PrescriptionMedicine
+  Medicine <|-- OTCMedicine
+  BatchLot "*" --> "1" Medicine
+  BatchLot "*" --> "1" Supplier
+  BatchLot "*" --> "1" BatchStatus
+  Prescription "*" o-- "1" Patient
+  SalesInvoice "1" *-- "1..*" InvoiceItem
+  SalesInvoice +-- InvoiceBuilder
+  InvoiceItem "*" --> "1" BatchLot : truy xuất lô
+  SalesInvoice "*" --> "1" Pharmacist
+  SalesInvoice "*" --> "0..1" Patient
+  SalesInvoice "*" --> "0..1" Prescription
+}
+
+package "com.pharmacy.domain.pattern" #FDF6FA {
+  interface StockAllocationStrategy {
+  }
+  class FEFOStrategy
+  class FIFOStrategy
+
+  interface PricingStrategy {
+  }
+  class StandardPricing
+  class InsurancePricing {
+  }
+
+  interface ExpiryObserver {
+  }
+  class ExpiryAlertManager {
+  }
+  class ConsoleAlertObserver
+  class AutoQuarantineObserver
+
+  StockAllocationStrategy <|.. FEFOStrategy
+  StockAllocationStrategy <|.. FIFOStrategy
+  PricingStrategy <|.. StandardPricing
+  PricingStrategy <|.. InsurancePricing
+  ExpiryObserver <|.. ConsoleAlertObserver
+  ExpiryObserver <|.. AutoQuarantineObserver
+  ExpiryAlertManager "1" o-- "0..*" ExpiryObserver
+}
+
+' ==========================================
+' TẦNG 4: LƯU TRỮ DỮ LIỆU (REPOSITORY LAYER)
+' ==========================================
+package "com.pharmacy.repository" #F7F7F7 {
+  interface BatchRepository {
+  }
+  class CsvBatchRepository
+
+  interface InvoiceRepository {
+  }
+  class CsvInvoiceRepository
+
+  BatchRepository <|.. CsvBatchRepository
+  InvoiceRepository <|.. CsvInvoiceRepository
+}
+
+' ==========================================
+' LIÊN KẾT XUYÊN TẦNG (LAYER DEPENDENCIES)
+' ==========================================
+PharmacyController --> InventoryService
+PharmacyController --> SalesService
+
+InventoryService --> BatchRepository
+InventoryService --> StockAllocationStrategy
+InventoryService --> ExpiryAlertManager
+InventoryService ..> BatchLot : quản lý
+
+SalesService --> InventoryService
+SalesService --> InvoiceRepository
+SalesService ..> PricingStrategy : áp dụng
+SalesService ..> InvoiceBuilder : khởi tạo
+@enduml
