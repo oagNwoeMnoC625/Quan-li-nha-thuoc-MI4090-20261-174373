@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\documents\\hust\\MI4090 - lập trình hướng đối tượng\\đồ án\\QuanLyNhaThuoc\\QuanLyNhaThuoc.csproj": {}
+    "d:\\documents\\hust\\MI4090 - lập trình hướng đối tượng\\đồ án\\QuanLyNhaThuoc\\QuanLyNhaThuoc.csproj": {}
   },
   "projects": {
-    "D:\\documents\\hust\\MI4090 - lập trình hướng đối tượng\\đồ án\\QuanLyNhaThuoc\\QuanLyNhaThuoc.csproj": {
+    "d:\\documents\\hust\\MI4090 - lập trình hướng đối tượng\\đồ án\\QuanLyNhaThuoc\\QuanLyNhaThuoc.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\documents\\hust\\MI4090 - lập trình hướng đối tượng\\đồ án\\QuanLyNhaThuoc\\QuanLyNhaThuoc.csproj",
+        "projectUniqueName": "d:\\documents\\hust\\MI4090 - lập trình hướng đối tượng\\đồ án\\QuanLyNhaThuoc\\QuanLyNhaThuoc.csproj",
         "projectName": "QuanLyNhaThuoc",
-        "projectPath": "D:\\documents\\hust\\MI4090 - lập trình hướng đối tượng\\đồ án\\QuanLyNhaThuoc\\QuanLyNhaThuoc.csproj",
+        "projectPath": "d:\\documents\\hust\\MI4090 - lập trình hướng đối tượng\\đồ án\\QuanLyNhaThuoc\\QuanLyNhaThuoc.csproj",
         "packagesPath": "C:\\Users\\ad\\.nuget\\packages\\",
-        "outputPath": "D:\\documents\\hust\\MI4090 - lập trình hướng đối tượng\\đồ án\\QuanLyNhaThuoc\\obj\\",
+        "outputPath": "d:\\documents\\hust\\MI4090 - lập trình hướng đối tượng\\đồ án\\QuanLyNhaThuoc\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\ad\\AppData\\Roaming\\NuGet\\NuGet.Config"
