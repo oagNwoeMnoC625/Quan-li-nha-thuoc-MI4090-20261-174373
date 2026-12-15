@@ -1,0 +1,17 @@
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\bin\Debug\net10.0\appsettings.json
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\bin\Debug\net10.0\data\batches.csv
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\bin\Debug\net10.0\QuanLyNhaThuoc.exe
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\bin\Debug\net10.0\QuanLyNhaThuoc.deps.json
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\bin\Debug\net10.0\QuanLyNhaThuoc.runtimeconfig.json
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\bin\Debug\net10.0\QuanLyNhaThuoc.dll
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\bin\Debug\net10.0\QuanLyNhaThuoc.pdb
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\obj\Debug\net10.0\QuanLyNhaThuoc.GeneratedMSBuildEditorConfig.editorconfig
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\obj\Debug\net10.0\QuanLyNhaThuoc.AssemblyInfoInputs.cache
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\obj\Debug\net10.0\QuanLyNhaThuoc.AssemblyInfo.cs
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\obj\Debug\net10.0\QuanLyNhaThuoc.csproj.CoreCompileInputs.cache
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\obj\Debug\net10.0\QuanLyNhaThuoc.sourcelink.json
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\obj\Debug\net10.0\QuanLyNhaThuoc.dll
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\obj\Debug\net10.0\refint\QuanLyNhaThuoc.dll
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\obj\Debug\net10.0\QuanLyNhaThuoc.pdb
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\obj\Debug\net10.0\QuanLyNhaThuoc.genruntimeconfig.cache
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\src\QuanLyNhaThuoc\obj\Debug\net10.0\ref\QuanLyNhaThuoc.dll
