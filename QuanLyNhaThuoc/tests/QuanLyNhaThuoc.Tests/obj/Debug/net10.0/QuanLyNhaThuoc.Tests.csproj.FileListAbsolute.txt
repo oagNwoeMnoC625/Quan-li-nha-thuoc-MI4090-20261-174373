@@ -1,5 +1,4 @@
 D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\tests\QuanLyNhaThuoc.Tests\bin\Debug\net10.0\.msCoverageSourceRootsMapping_QuanLyNhaThuoc.Tests
-D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\tests\QuanLyNhaThuoc.Tests\bin\Debug\net10.0\CoverletSourceRootsMapping_QuanLyNhaThuoc.Tests
 D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\tests\QuanLyNhaThuoc.Tests\bin\Debug\net10.0\testhost.dll
 D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\tests\QuanLyNhaThuoc.Tests\bin\Debug\net10.0\xunit.abstractions.dll
 D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\tests\QuanLyNhaThuoc.Tests\bin\Debug\net10.0\QuanLyNhaThuoc.deps.json
@@ -104,3 +103,5 @@ D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanL
 D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\tests\QuanLyNhaThuoc.Tests\obj\Debug\net10.0\QuanLyNhaThuoc.Tests.pdb
 D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\tests\QuanLyNhaThuoc.Tests\obj\Debug\net10.0\QuanLyNhaThuoc.Tests.genruntimeconfig.cache
 D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\tests\QuanLyNhaThuoc.Tests\obj\Debug\net10.0\ref\QuanLyNhaThuoc.Tests.dll
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\tests\QuanLyNhaThuoc.Tests\bin\Debug\net10.0\xunit.runner.reporters.netcoreapp10.dll
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\tests\QuanLyNhaThuoc.Tests\bin\Debug\net10.0\xunit.runner.utility.netcoreapp10.dll

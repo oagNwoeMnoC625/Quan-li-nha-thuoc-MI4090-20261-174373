@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QuanLyNhaThuoc.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+86d6705153b2892730597f2de7af16d42802d8a5")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1d30f339bf8ac4588fcc7c7bfb3494b7352bed5d")]
 [assembly: System.Reflection.AssemblyProductAttribute("QuanLyNhaThuoc.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QuanLyNhaThuoc.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
