@@ -26,3 +26,4 @@ D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanL
 D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\obj\Debug\net10.0\QuanLyNhaThuoc.pdb
 D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\obj\Debug\net10.0\QuanLyNhaThuoc.genruntimeconfig.cache
 D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\obj\Debug\net10.0\ref\QuanLyNhaThuoc.dll
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\obj\Debug\net10.0\QuanLyNhaThuoc.sourcelink.json

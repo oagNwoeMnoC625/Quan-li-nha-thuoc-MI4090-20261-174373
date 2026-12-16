@@ -1,0 +1,4 @@
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\publish\QuanLyNhaThuoc.pdb
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\publish\appsettings.json
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\publish\data\batches.csv
+D:\documents\hust\MI4090 - lập trình hướng đối tượng\đồ án\QuanLyNhaThuoc\publish\QuanLyNhaThuoc.exe
