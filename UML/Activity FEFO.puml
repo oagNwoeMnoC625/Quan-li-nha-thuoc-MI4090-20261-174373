@@ -1,0 +1,103 @@
+@startuml Sequence_Dispense_FEFO
+title Sơ đồ tuần tự 1: Quy trình Bán thuốc & Lập hóa đơn (FEFO)
+
+actor "Dược sĩ" as Pharmacist
+participant ConsoleUI
+participant PharmacyController
+participant SalesService
+participant Medicine
+participant InventoryService
+participant BatchRepository
+participant FEFOStrategy
+participant BatchLot
+participant "SalesInvoice.Builder" as Builder
+participant PricingStrategy
+participant InvoiceRepository
+
+Pharmacist -> ConsoleUI : Nhập mã BN, mã đơn, giỏ thuốc
+activate ConsoleUI
+
+ConsoleUI -> PharmacyController : handleCreateInvoice(patId, rxId, cart, useIns, today)
+activate PharmacyController
+
+PharmacyController -> SalesService : createInvoice(pharmacist, patient, rx, cart, pricing, today)
+activate SalesService
+
+' Bước 1: Kiểm tra hợp lệ đơn thuốc & giới hạn OTC (Đa hình)
+loop Từng (med, qty) trong giỏ hàng
+    SalesService -> Medicine : validateSale(rx, qty, today)
+    activate Medicine
+    alt Vi phạm BR01 / BR02
+        Medicine -->> SalesService : throw InvalidPrescriptionException / PharmacyException
+        SalesService -->> PharmacyController : Ném ngoại lệ
+        PharmacyController -->> ConsoleUI : ActionResult(false, lỗi đơn/OTC)
+        ConsoleUI -->> Pharmacist : Hiển thị thông báo lỗi
+    else Hợp lệ
+        Medicine -->> SalesService : OK
+    end
+    deactivate Medicine
+end
+
+' Bước 2: Phân bổ lô theo FEFO & Trừ tồn kho
+loop Từng (med, qty) trong giỏ hàng
+    SalesService -> InventoryService : allocateAndDeduct(med, qty, today)
+    activate InventoryService
+
+    InventoryService -> BatchRepository : findByMedicineId(medId)
+    activate BatchRepository
+    BatchRepository -->> InventoryService : List<BatchLot>
+    deactivate BatchRepository
+
+    InventoryService -> FEFOStrategy : allocate(lots, qty, today)
+    activate FEFOStrategy
+
+    alt Đủ tồn kho khả dụng
+        FEFOStrategy -->> InventoryService : AllocationPlan (ưu tiên HSD gần nhất)
+        deactivate FEFOStrategy
+
+        loop Từng (lot, takeQty) trong plan
+            InventoryService -> BatchLot : deductStock(takeQty, today)
+            activate BatchLot
+            BatchLot -->> InventoryService : Đã trừ tồn kho
+            deactivate BatchLot
+
+            InventoryService -> BatchRepository : save(lot)
+            activate BatchRepository
+            BatchRepository -->> InventoryService : OK
+            deactivate BatchRepository
+        end
+        InventoryService -->> SalesService : AllocationPlan
+    else Thiếu tồn kho khả dụng (BR03 / BR04)
+        FEFOStrategy -->> InventoryService : throw InsufficientStockException
+        InventoryService -->> SalesService : Ném ngoại lệ
+        SalesService -->> PharmacyController : Ném ngoại lệ
+        PharmacyController -->> ConsoleUI : ActionResult(false, lỗi tồn kho)
+        ConsoleUI -->> Pharmacist : Hiển thị thông báo lỗi tồn kho
+    end
+    deactivate InventoryService
+end
+
+' Bước 3: Đóng gói hóa đơn (Builder + PricingStrategy) & Lưu trữ
+SalesService -> Builder : addItem(lot, takeQty) & build()
+activate Builder
+Builder -> PricingStrategy : calculateTotal(items)
+activate PricingStrategy
+PricingStrategy -->> Builder : totalAmount
+deactivate PricingStrategy
+Builder -->> SalesService : SalesInvoice (đánh dấu đơn đã cấp phát - BR07)
+deactivate Builder
+
+SalesService -> InvoiceRepository : save(invoice)
+activate InvoiceRepository
+InvoiceRepository -->> SalesService : OK
+deactivate InvoiceRepository
+
+SalesService -->> PharmacyController : SalesInvoice
+deactivate SalesService
+
+PharmacyController -->> ConsoleUI : ActionResult(true, chi tiết hóa đơn)
+deactivate PharmacyController
+
+ConsoleUI -->> Pharmacist : In hóa đơn kèm số lô (BatchLot) truy xuất
+deactivate ConsoleUI
+@enduml
