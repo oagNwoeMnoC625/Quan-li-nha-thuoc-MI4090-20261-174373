@@ -1,0 +1,71 @@
+@startuml Sequence_Expiry_Observer
+title Sơ đồ tuần tự 2: Quét hạn sử dụng & Cách ly tự động (Observer)
+
+actor "Dược sĩ / Scheduler" as User
+participant ConsoleUI
+participant PharmacyController
+participant InventoryService
+participant BatchRepository
+participant BatchLot
+participant ExpiryAlertManager
+participant ConsoleAlertObserver
+participant AutoQuarantineObserver
+
+User -> ConsoleUI : Chọn quét hạn sử dụng
+activate ConsoleUI
+
+ConsoleUI -> PharmacyController : handleExpiryScan(today)
+activate PharmacyController
+
+PharmacyController -> InventoryService : scanExpiringBatches(today)
+activate InventoryService
+
+InventoryService -> BatchRepository : findAll()
+activate BatchRepository
+BatchRepository -->> InventoryService : List<BatchLot>
+deactivate BatchRepository
+
+loop Từng BatchLot có quantityAvailable > 0
+    InventoryService -> BatchLot : evaluateExpiry(today, warnDays)
+    activate BatchLot
+    BatchLot -->> InventoryService : alertType (NEAR_EXPIRY / EXPIRED / null)
+    deactivate BatchLot
+
+    opt alertType != null (Phát hiện cận hạn hoặc hết hạn - BR06)
+        InventoryService -> ExpiryAlertManager : notifyAll(ExpiryAlertEvent)
+        activate ExpiryAlertManager
+
+        ExpiryAlertManager -> ConsoleAlertObserver : onExpiryAlert(event)
+        activate ConsoleAlertObserver
+        ConsoleAlertObserver -->> User : Hiển thị cảnh báo CẬN HẠN / HẾT HẠN
+        deactivate ConsoleAlertObserver
+
+        ExpiryAlertManager -> AutoQuarantineObserver : onExpiryAlert(event)
+        activate AutoQuarantineObserver
+        opt alertType == EXPIRED
+            AutoQuarantineObserver -> BatchLot : quarantine()
+            activate BatchLot
+            BatchLot -->> AutoQuarantineObserver : status = QUARANTINED
+            deactivate BatchLot
+        end
+        deactivate AutoQuarantineObserver
+
+        ExpiryAlertManager -->> InventoryService : Hoàn tất thông báo
+        deactivate ExpiryAlertManager
+
+        InventoryService -> BatchRepository : save(lot)
+        activate BatchRepository
+        BatchRepository -->> InventoryService : OK
+        deactivate BatchRepository
+    end
+end
+
+InventoryService -->> PharmacyController : alertCount
+deactivate InventoryService
+
+PharmacyController -->> ConsoleUI : ActionResult(true, tổng số lô cảnh báo)
+deactivate PharmacyController
+
+ConsoleUI -->> User : Hiển thị kết quả tổng hợp
+deactivate ConsoleUI
+@enduml

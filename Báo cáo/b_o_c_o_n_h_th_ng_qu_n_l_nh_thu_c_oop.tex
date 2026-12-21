@@ -1,0 +1,255 @@
+\documentclass[12pt]{report}
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage[utf8]{vietnam}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks,
+    citecolor=black,
+    filecolor=black,
+    linkcolor=black,
+    urlcolor=black
+}
+%\usepackage{fancyhdr}
+%\pagestyle{fancy}
+\usepackage[nottoc,numbib]{tocbibind}
+%\usepackage[backend=biber,style=alphabetic]{biblatex}
+%\addbibresource{refs.bib}
+\usepackage{graphicx}
+\graphicspath{ {./images/} }
+\usepackage{booktabs}
+\usepackage{microtype}
+\begin{document}
+
+\begin{titlepage}
+\centering
+\textbf{\Large ĐẠI HỌC BÁCH KHOA HÀ NỘI}\\
+\textbf{VIỆN TOÁN ỨNG DỤNG VÀ TIN HỌC}\\
+\rule{3in}{0.4pt}\\
+
+\vspace{\stretch{1}}
+\textbf{\LARGE DỰ ÁN CUỐI KÌ}\\
+\textbf{\Huge LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG}\\
+\textbf{\Large Hệ thống quản lý nhà thuốc}\\
+
+\begin{table}[H]
+	\centering
+	{\large Nhóm sinh viên: Nhóm 301 - Học kì 20261}\\
+	\begin{tabular}{ c c c }
+	Họ và tên		& Nguyễn Minh Đức\\
+	MSSV			& 202418874\\
+	\end{tabular}
+\end{table}
+\textbf{Giảng viên hướng dẫn:} Vũ Thành Nam\\
+
+\vspace{\stretch{1}}
+
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ==================== PHẦN 1 ====================
+\chapter{Phân tích hệ thống}
+
+\section{Đặt vấn đề và 3 Tác nhân chính}
+\subsection{Đặt vấn đề và 3 Tác nhân chính}
+Hoạt động quản lý nhà thuốc đòi hỏi độ chính xác cao về vòng đời từng lô dược phẩm theo hạn sử dụng, kiểm soát chặt chẽ thuốc kê đơn theo quy định pháp lý và khả năng truy xuất nguồn gốc đến từng hóa đơn bán lẻ khi có lệnh thu hồi thuốc lỗi. Hệ thống được mô hình hóa xoay quanh 3 tác nhân chính:
+
+\begin{itemize}
+    \item \textbf{Dược sĩ (Nhân viên -- Primary Actor):} Trực tiếp vận hành các nghiệp vụ cốt lõi gồm tra cứu danh mục thuốc, xác thực đơn bác sĩ, lập hóa đơn bán lẻ theo chiến lược FEFO, nhập lô hàng mới, quét cảnh báo hạn dùng và cách ly lô thuốc lỗi.
+    \item \textbf{Bệnh nhân (Khách hàng -- Co-acting Actor):} Tra cứu thông tin thuốc và giá bán, xuất trình đơn thuốc bác sĩ (\texttt{Prescription}) khi mua thuốc kê đơn, áp dụng thẻ Bảo hiểm y tế (BHYT) và thanh toán hóa đơn (\texttt{SalesInvoice}).
+    \item \textbf{Nhà cung cấp (\texttt{Supplier} -- External Actor):} Cung ứng các lô thuốc (\texttt{BatchLot}) kèm giấy phép kinh doanh GDP/GSP, cập nhật bảng giá sỉ và phát thông báo thu hồi khi phát hiện lô thuốc lỗi sản xuất.
+\end{itemize}
+
+\section{Đặc tả Use-Case và ánh xạ hàm điều khiển}
+Hệ thống gồm 13 Use-Case trong biên giới \textit{Hệ thống Quản lý Nhà thuốc}, thể hiện đầy đủ quan hệ liên kết (Association), bắt buộc (\texttt{<<include>>}) và mở rộng theo điều kiện (\texttt{<<extend>>}):
+\begin{itemize}
+    \item \textbf{Quan hệ \texttt{<<include>>}:} \texttt{UC03} (Bán thuốc \& Lập hóa đơn) luôn bao gồm \texttt{UC04} (Phân bổ lô xuất kho theo FEFO); \texttt{UC07} (Nhập lô thuốc mới) luôn bao gồm \texttt{UC08} (Kiểm tra giấy phép NCC \& hạn dùng tối thiểu).
+    \item \textbf{Quan hệ \texttt{<<extend>>}:} \texttt{UC05} (Xác thực đơn thuốc) và \texttt{UC06} (Áp dụng chiết khấu / BHYT) mở rộng từ \texttt{UC03}; \texttt{UC10} (Cách ly lô thuốc \& Truy xuất hóa đơn) mở rộng từ \texttt{UC09} (khi phát hiện lô quá hạn) và \texttt{UC13} (khi nhận lệnh thu hồi từ nhà cung cấp).
+\end{itemize}
+
+\begin{table}[h!]
+\centering
+\caption{Ánh xạ các Use-Case trọng tâm sang hàm điều khiển trong mã nguồn}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{2.2cm} p{3.8cm} p{2.8cm} p{6.2cm}@{}}
+\toprule
+\textbf{Mã UC} & \textbf{Tên Use-Case} & \textbf{Tác nhân} & \textbf{Hàm điều khiển \& Lớp xử lý} \\
+\midrule
+UC01 & Tra cứu thuốc \& tồn kho theo lô & Dược sĩ, Bệnh nhân & \texttt{getAllMedicines()}, \texttt{getAllBatches()} $\rightarrow$ \texttt{BatchRepository.findAll()} \\
+UC02 & Đăng ký đơn thuốc bác sĩ & Bệnh nhân, Dược sĩ & \texttt{handleRegisterPrescription()} $\rightarrow$ khởi tạo \texttt{Prescription} \\
+UC03 (+04, 05, 06) & Bán thuốc \& Lập hóa đơn (FEFO + BHYT) & Dược sĩ, Bệnh nhân & \texttt{handleCreateInvoice()} $\rightarrow$ \texttt{SalesService.createInvoice()}, \texttt{FEFOStrategy} \\
+UC07 (+08) & Nhập lô thuốc mới \& Kiểm tra NCC & Dược sĩ, Nhà cung cấp & \texttt{handleReceiveBatch()} $\rightarrow$ \texttt{InventoryService.receiveBatchLot()} \\
+UC09 & Quét hạn sử dụng \& Cảnh báo & Dược sĩ / Scheduler & \texttt{handleExpiryScan()} $\rightarrow$ \texttt{InventoryService.scanExpiringBatches()} \\
+UC10 (+13) & Cách ly lô lỗi \& Truy xuất hóa đơn & Dược sĩ, Nhà cung cấp & \texttt{handleQuarantineAndTrace()} $\rightarrow$ \texttt{quarantineBatch()}, \texttt{findByBatchNumber()} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Phân tích 10 lớp thực thể (Domain Entities)}
+Tầng mô hình miền gồm 10 lớp thực thể và 1 kiểu liệt kê trạng thái (\texttt{BatchStatus}), phản ánh trực tiếp nghiệp vụ nhà thuốc:
+
+\begin{table}[h!]
+\centering
+\caption{Đặc tả 10 lớp thực thể và ý nghĩa các thuộc tính cốt lõi}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{3.4cm} p{4.8cm} p{6.8cm}@{}}
+\toprule
+\textbf{Lớp thực thể} & \textbf{Thuộc tính (\texttt{private})} & \textbf{Ý nghĩa thực tế} \\
+\midrule
+\texttt{Medicine} \textit{(abstract)} & \texttt{medicineId}, \texttt{name}, \texttt{activeIngredient}, \texttt{unitPrice}, \texttt{minStockThreshold} & Định danh mặt hàng dược phẩm, hoạt chất, giá bán lẻ và ngưỡng cảnh báo thiếu hàng. \\
+\texttt{PrescriptionMedicine} & \texttt{restrictedLevel}, \texttt{requiresDoctorSignature} & Thuốc kê đơn (kháng sinh, kiểm soát đặc biệt) bắt buộc có chỉ định bác sĩ. \\
+\texttt{OTCMedicine} & \texttt{maxQtyPerTransaction} & Thuốc không kê đơn, giới hạn số lượng mua tối đa mỗi giao dịch. \\
+\texttt{Supplier} & \texttt{supplierId}, \texttt{name}, \texttt{licenseNumber}, \texttt{contactPhone}, \texttt{licenseActive} & Hồ sơ pháp lý (GDP/GSP) và trạng thái hiệu lực của đối tác cung ứng. \\
+\texttt{BatchLot} & \texttt{batchNumber}, \texttt{medicine}, \texttt{supplier}, \texttt{expiryDate}, \texttt{quantityAvailable}, \texttt{importPrice}, \texttt{status} & Thực thể trung tâm đại diện từng lô nhập thực tế gắn hạn dùng và tồn khả dụng. \\
+\texttt{Patient} & \texttt{patientId}, \texttt{fullName}, \texttt{phoneNumber}, \texttt{insuranceCode}, \texttt{allergyNotes} & Thông tin bệnh nhân, thẻ BHYT và ghi chú dị ứng thuốc. \\
+\texttt{Pharmacist} & \texttt{staffId}, \texttt{fullName}, \texttt{licenseCode} & Dược sĩ đứng ca chịu trách nhiệm chuyên môn trên hóa đơn. \\
+\texttt{Prescription} & \texttt{prescriptionId}, \texttt{patient}, \texttt{doctorLicense}, \texttt{issuedDate}, \texttt{validUntil}, \texttt{prescribedMedIds}, \texttt{dispensed} & Đơn thuốc bác sĩ, thời hạn hiệu lực và cờ chống cấp phát trùng lặp. \\
+\texttt{SalesInvoice} & \texttt{invoiceId}, \texttt{createdAt}, \texttt{pharmacist}, \texttt{patient}, \texttt{prescription}, \texttt{items}, \texttt{totalAmount} & Hóa đơn bán lẻ bất biến sau khi phát hành, tổng hợp toàn bộ giao dịch. \\
+\texttt{InvoiceItem} & \texttt{batchLot}, \texttt{quantity}, \texttt{unitPrice} & Dòng hàng chi tiết gắn trực tiếp \texttt{BatchLot} để truy xuất khi thu hồi lô lỗi. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Đặc tả 8 Quy tắc nghiệp vụ cốt lõi (BR01--BR08)}
+Các quy tắc nghiệp vụ được cài đặt trực tiếp vào phương thức của từng lớp miền và lớp dịch vụ thay vì kiểm tra rải rác tại giao diện:
+\begin{enumerate}
+    \item \textbf{BR01 (Kiểm soát thuốc kê đơn):} \texttt{PrescriptionMedicine.validateSale()} bắt buộc có \texttt{Prescription} hợp lệ, còn hạn, chưa cấp phát, chứa đúng \texttt{medicineId} và có mã chứng chỉ hành nghề bác sĩ.
+    \item \textbf{BR02 (Giới hạn mua thuốc OTC):} \texttt{OTCMedicine.validateSale()} kiểm tra số lượng mua phải dương và không vượt quá \texttt{maxQtyPerTransaction}.
+    \item \textbf{BR03 (Khóa xuất lô không hợp lệ):} \texttt{BatchLot.deductStock()} chỉ cho phép trừ kho khi trạng thái là \texttt{AVAILABLE} hoặc \texttt{NEAR\_EXPIRY}, còn tồn kho và chưa quá \texttt{expiryDate}; cấm xuất lô \texttt{EXPIRED} hoặc \texttt{QUARANTINED}.
+    \item \textbf{BR04 (Ưu tiên xuất kho theo FEFO):} \texttt{FEFOStrategy.allocate()} lọc lô khả dụng, sắp xếp tăng dần theo \texttt{expiryDate} và trừ từ lô cận hạn nhất trước.
+    \item \textbf{BR05 (Điều kiện nhập kho):} \texttt{InventoryService.receiveBatchLot()} chỉ chấp nhận lô khi \texttt{Supplier.isLicenseActive()} đúng và hạn dùng còn lại đạt tối thiểu \texttt{import.min.shelf.life.days} (mặc định 60 ngày).
+    \item \textbf{BR06 (Cảnh báo cận hạn \& Tự động cách ly):} \texttt{BatchLot.evaluateExpiry()} chuyển lô sang \texttt{NEAR\_EXPIRY} khi còn $\le 30$ ngày hoặc \texttt{EXPIRED} khi $\le 0$ ngày; \texttt{AutoQuarantineObserver} tự động gọi \texttt{quarantine()} đối với lô quá hạn.
+    \item \textbf{BR07 (Đơn thuốc chỉ cấp phát một lần):} \texttt{SalesInvoice.Builder.build()} gọi \texttt{Prescription.markAsDispensed()} để khóa đơn thuốc ngay sau khi xuất hóa đơn.
+    \item \textbf{BR08 (Toàn vẹn \& Truy xuất hóa đơn):} Hóa đơn phải có ít nhất 1 \texttt{InvoiceItem}, giữ cố định đơn giá lúc bán và liên kết trực tiếp số lô \texttt{BatchLot}.
+\end{enumerate}
+
+\section{Tách biệt ranh giới Giao diện và Nghiệp vụ}
+Tầng giao diện (\texttt{ConsoleUI}, \texttt{PharmacyController}) chỉ đảm nhiệm việc đọc dữ liệu đầu vào, hiển thị bảng biểu và đặt khối \texttt{try-catch} tập trung để trả thông báo lỗi thân thiện. Toàn bộ logic kiểm tra đơn, thuật toán FEFO, tính giá và lưu trữ nằm hoàn toàn ở tầng \texttt{Service}, \texttt{Domain} và \texttt{Repository}.
+
+% ==================== PHẦN 2 ====================
+\chapter{Thiết kế hệ thống}
+
+\section{Kiến trúc phân tầng 4 lớp và cấu trúc thư mục}
+Hệ thống áp dụng kiến trúc phân tầng 4 lớp với chiều gọi lệnh một chiều từ trên xuống dưới (\texttt{UI} $\rightarrow$ \texttt{Service} $\rightarrow$ \texttt{Domain} \& \texttt{Repository}), trong đó tầng \texttt{Domain} hoàn toàn độc lập, không phụ thuộc bất kỳ tầng nào khác:
+
+\begin{verbatim}
+QuanLyNhaThuoc/
+|-- config/            # Cau hinh ngoai (app.conf / appsettings.json)
+|-- data/              # Du lieu mau (batches.csv)
+|-- ui/                # Tang 1: ConsoleUI, PharmacyController (try-catch)
+|-- service/           # Tang 2: InventoryService, SalesService
+|-- domain/            # Tang 3: Doc lap hoan toan (0 phu thuoc ngoai)
+|   |-- model/         # Medicine, BatchLot, Supplier, Prescription, SalesInvoice...
+|   |-- observer/      # ExpiryAlertManager, ExpiryObserver, Concrete Observers
+|   `-- strategy/      # StockAllocationStrategy (FEFO/FIFO), PricingStrategy
+|-- repository/        # Tang 4: BatchRepository, InvoiceRepository (DIP)
+`-- tests/             # Bo 10 Unit Tests kiem thu tu dong
+\end{verbatim}
+
+\section{Thiết kế Sơ đồ lớp (UML Class Diagram) và 5 loại quan hệ OOP}
+Sơ đồ lớp đồng bộ hơn 20 lớp và giao diện giữa tài liệu thiết kế với mã nguồn thực tế, cài đặt đầy đủ 5 loại quan hệ hướng đối tượng chuẩn UML:
+\begin{itemize}
+    \item \textbf{Kế thừa (Inheritance):} \texttt{PrescriptionMedicine} và \texttt{OTCMedicine} kế thừa lớp trừu tượng \texttt{Medicine}, tái sử dụng thuộc tính chung và ghi đè phương thức \texttt{validateSale()}.
+    \item \textbf{Thực thi (Realization):} Các lớp \texttt{FEFOStrategy}, \texttt{FIFOStrategy}, \texttt{StandardPricing}, \texttt{InsurancePricing}, \texttt{ConsoleAlertObserver}, \texttt{AutoQuarantineObserver} và \texttt{CsvBatchRepository} cài đặt các giao diện tương ứng.
+    \item \textbf{Hợp thành (Composition):} \texttt{SalesInvoice} (1) chứa \texttt{InvoiceItem} (1..*); vòng đời của từng dòng hàng gắn chặt với hóa đơn.
+    \item \textbf{Kết tập (Aggregation):} \texttt{ExpiryAlertManager} (1) tập hợp \texttt{ExpiryObserver} (0..*); \texttt{Prescription} (*) liên kết \texttt{Patient} (1).
+    \item \textbf{Liên kết \& Phụ thuộc (Association / Dependency):} \texttt{InvoiceItem} liên kết trực tiếp \texttt{BatchLot} để truy xuất lô; \texttt{InventoryService} và \texttt{SalesService} phụ thuộc vào giao diện \texttt{BatchRepository}, \texttt{InvoiceRepository} và \texttt{PricingStrategy} theo nguyên lý DIP.
+\end{itemize}
+
+\section{Hai luồng hoạt động chính (Activity / Sequence Flows)}
+
+\textbf{Luồng 1 -- Bán thuốc kê đơn theo FEFO và phát hành hóa đơn (UC03):}
+\begin{enumerate}
+    \item Dược sĩ nhập mã bệnh nhân, mã đơn thuốc (nếu có) và giỏ hàng trên \texttt{ConsoleUI}.
+    \item \texttt{PharmacyController.handleCreateInvoice()} chuyển lệnh sang \texttt{SalesService.createInvoice()}.
+    \item Duyệt từng mặt hàng và gọi đa hình \texttt{Medicine.validateSale(rx, qty, today)}. Nếu vi phạm BR01 hoặc BR02, ném ngoại lệ về Controller xử lý.
+    \item Gọi \texttt{InventoryService.allocateAndDeduct()} ủy quyền cho \texttt{FEFOStrategy.allocate()} chọn các lô còn hạn gần nhất, sau đó gọi \texttt{BatchLot.deductStock()} và lưu cập nhật qua \texttt{BatchRepository.save()}.
+    \item Khởi tạo hóa đơn qua \texttt{SalesInvoice.Builder}, áp dụng \texttt{PricingStrategy} (\texttt{StandardPricing} hoặc \texttt{InsurancePricing}), khóa đơn thuốc (\texttt{markAsDispensed()}), lưu xuống \texttt{InvoiceRepository} và in hóa đơn kèm số lô truy xuất.
+\end{enumerate}
+
+\textbf{Luồng 2 -- Quét hạn sử dụng và cách ly tự động theo Observer (UC09):}
+\begin{enumerate}
+    \item Dược sĩ hoặc bộ lập lịch kích hoạt \texttt{handleExpiryScan()} $\rightarrow$ \texttt{InventoryService.scanExpiringBatches(today)}.
+    \item Duyệt toàn bộ \texttt{BatchLot} còn tồn kho lấy từ \texttt{BatchRepository.findAll()} và gọi \texttt{lot.evaluateExpiry(today, warningDays)}.
+    \item Nếu phát hiện lô cận hạn hoặc đã hết hạn (BR06), tạo \texttt{ExpiryAlertEvent} và gọi \texttt{ExpiryAlertManager.notifyAll(event)}.
+    \item Kích hoạt song song các bộ lắng nghe: \texttt{ConsoleAlertObserver} hiển thị cảnh báo tại quầy và \texttt{AutoQuarantineObserver} tự động gọi \texttt{lot.quarantine()} nếu lô ở trạng thái \texttt{EXPIRED}.
+    \item Lưu trạng thái mới của lô xuống \texttt{BatchRepository} và trả tổng số cảnh báo về giao diện.
+\end{enumerate}
+
+% ==================== PHẦN 3 ====================
+\chapter{Design Pattern và Nguyên lý LTHĐT (OOP \& SOLID)}
+
+\section{Phân tích 3 Design Pattern trọng tâm}
+\begin{table}[h!]
+\centering
+\caption{Đối chiếu vai trò và cơ chế phối hợp của các Design Pattern trong mã nguồn}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{2.4cm} p{4.6cm} p{8.0cm}@{}}
+\toprule
+\textbf{Pattern} & \textbf{Thành phần trong code} & \textbf{Lý do áp dụng \& Cơ chế phối hợp} \\
+\midrule
+\textbf{Observer} \textit{(Behavioral)} & Subject: \texttt{ExpiryAlertManager}; Interface: \texttt{ExpiryObserver}; Concrete: \texttt{ConsoleAlertObserver}, \texttt{AutoQuarantineObserver} & Tách rời bộ quét kho khỏi các kênh phản ứng cảnh báo. \texttt{InventoryService} ủy quyền phát sự kiện, gọi đa hình \texttt{onExpiryAlert()} trên từng Observer. \\
+\textbf{Strategy} \textit{(Behavioral)} & \texttt{StockAllocationStrategy} (\texttt{FEFOStrategy}, \texttt{FIFOStrategy}); \texttt{PricingStrategy} (\texttt{StandardPricing}, \texttt{InsurancePricing}) & Thay đổi linh hoạt thuật toán xuất kho và công thức tính tiền (BHYT, thành viên) tại runtime thông qua tiêm phụ thuộc mà không dùng chuỗi \texttt{if-else}. \\
+\textbf{Builder} \textit{(Creational)} & \texttt{SalesInvoice.Builder} khởi tạo đối tượng bất biến \texttt{SalesInvoice} & Gom nhiều tham số tùy chọn (bệnh nhân, đơn thuốc, chiến lược giá, nhiều dòng hàng) và kiểm tra ràng buộc toàn vẹn trước khi phát hành hóa đơn. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Thực hành mở rộng tính năng theo nguyên lý OCP}
+Nhờ thiết kế theo Observer và Strategy, việc bổ sung tính năng mới không cần chỉnh sửa bất kỳ dòng mã nào của \texttt{InventoryService} hay \texttt{SalesService}:
+\begin{itemize}
+    \item \textbf{Mở rộng kênh cảnh báo:} Tạo lớp \texttt{FileAuditObserver} thực thi \texttt{ExpiryObserver} để ghi nhật ký cảnh báo ra tệp log, sau đó đăng ký thêm bằng một dòng lệnh \texttt{alertManager.subscribe(...)}.
+    \item \textbf{Mở rộng chính sách giá:} Tạo lớp \texttt{MemberPricing} thực thi \texttt{PricingStrategy} áp dụng chiết khấu 10\% cho khách hàng thân thiết và truyền trực tiếp vào \texttt{SalesService.createInvoice()}.
+\end{itemize}
+
+\section{Áp dụng 4 trụ cột OOP và 5 nguyên lý SOLID}
+\begin{itemize}
+    \item \textbf{Đóng gói (Encapsulation):} Thuộc tính nhạy cảm (\texttt{quantityAvailable}, \texttt{status}, \texttt{dispensed}) đặt phạm vi \texttt{private}; mọi thay đổi đi qua phương thức nghiệp vụ có kiểm tra điều kiện.
+    \item \textbf{Trừu tượng hóa, Kế thừa \& Đa hình (LSP):} \texttt{SalesService} xử lý đồng nhất mọi mặt hàng qua lớp cha \texttt{Medicine} và gọi đa hình \texttt{validateSale()} mà không dùng ép kiểu \texttt{instanceof}.
+    \item \textbf{SRP \& ISP:} Mỗi lớp đảm nhận một trách nhiệm duy nhất; các giao diện (\texttt{ExpiryObserver}, \texttt{PricingStrategy}, \texttt{StockAllocationStrategy}) được tách nhỏ gọn gồm 1 phương thức.
+    \item \textbf{DIP:} Tầng \texttt{Service} phụ thuộc vào giao diện \texttt{BatchRepository} và \texttt{InvoiceRepository}, cho phép chuyển đổi từ lưu trữ bộ nhớ/CSV sang cơ sở dữ liệu SQL mà không ảnh hưởng tầng nghiệp vụ.
+\end{itemize}
+
+% ==================== PHẦN 4 ====================
+\chapter{Đóng gói, Kiểm thử và Quản lý dự án}
+
+\section{Cấu hình ngoài và Xử lý ngoại lệ an toàn}
+Toàn bộ tham số vận hành (\texttt{data.dir}, \texttt{expiry.warning.days = 30}, \texttt{import.min.shelf.life.days = 60}, \texttt{insurance.default.coverage = 0.80}) được tách ra tệp cấu hình ngoài (\texttt{config/app.conf} hoặc \texttt{appsettings.json}) và đọc qua lớp \texttt{AppConfig}, không gán cứng đường dẫn tuyệt đối. Hệ thống ngoại lệ phân cấp (\texttt{PharmacyException}, \texttt{InvalidPrescriptionException}, \texttt{InsufficientStockException}, \texttt{DataStorageException}) được bắt tập trung tại \texttt{PharmacyController}.
+
+\section{Bộ 10 ca kiểm thử tự động (Unit Tests)}
+Dự án cung cấp dữ liệu mẫu trong \texttt{data/batches.csv} (gồm lô bình thường, lô cận hạn và lô quá hạn) cùng bộ 10 ca kiểm thử tự động bao phủ toàn bộ quy tắc BR01--BR08:
+
+\begin{table}[h!]
+\centering
+\caption{Danh sách 10 ca kiểm thử tự động (Unit Test Cases)}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{1.4cm} p{2.2cm} p{6.8cm} p{4.6cm}@{}}
+\toprule
+\textbf{Mã TC} & \textbf{Quy tắc} & \textbf{Kịch bản kiểm thử} & \textbf{Kết quả kỳ vọng} \\
+\midrule
+TC01 & BR05 & Nhập lô hợp lệ (hạn còn > 60 ngày, NCC hợp lệ) & Lưu thành công, \texttt{AVAILABLE} \\
+TC02 & BR05 & Nhập lô có hạn dùng dưới 60 ngày & Ném \texttt{PharmacyException} \\
+TC03 & BR05 & Nhập lô từ NCC có \texttt{licenseActive = false} & Ném \texttt{PharmacyException} \\
+TC04 & BR02 & Mua thuốc OTC hợp lệ không cần đơn \& vượt giới hạn & Hợp lệ khi $\le 5$; ném lỗi khi $> 5$ \\
+TC05 & BR01 & Mua \texttt{PrescriptionMedicine} nhưng thiếu đơn thuốc & Ném \texttt{InvalidPrescriptionException} \\
+TC06 & BR07 & Sử dụng lại đơn thuốc đã cấp phát trước đó & Ném \texttt{InvalidPrescriptionException} \\
+TC07 & BR04 & Mua 15 đơn vị khi Lô A (cận hạn, 10) \& Lô B (xa hạn, 20) & Rút hết Lô A (\texttt{DEPLETED}), trừ 5 ở Lô B \\
+TC08 & BR06 & Quét kho có 1 lô quá hạn và 1 lô cận hạn & Phát 2 cảnh báo; lô quá hạn tự \texttt{QUARANTINED} \\
+TC09 & BR03, BR08 & Cách ly lô \texttt{L-Q}, truy xuất hóa đơn và thử bán lại & Truy xuất đúng 1 hóa đơn; chặn bán lô \texttt{L-Q} \\
+TC10 & Strategy & Thanh toán hóa đơn với \texttt{InsurancePricing(0.80)} & Tổng thanh toán bằng 20\% giá gốc \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Đóng gói thực thi và Quản lý mã nguồn Git}
+\begin{itemize}
+    \item \textbf{Biên dịch \& Đóng gói:} Dự án hỗ trợ đóng gói tệp thực thi độc lập chạy trên máy khác qua \texttt{CMake} (phiên bản C++17: \texttt{cmake --build build}, chạy test với \texttt{ctest}) hoặc \texttt{.NET CLI} (phiên bản C\#: \texttt{dotnet test} và \texttt{dotnet publish --self-contained true}).
+    \item \textbf{Quản lý mã nguồn Git:} Lịch sử phát triển được chia tối thiểu 10 commits rõ ràng theo từng tầng kiến trúc (khởi tạo dự án $\rightarrow$ tầng Domain $\rightarrow$ Patterns $\rightarrow$ Repository $\rightarrow$ Service $\rightarrow$ UI $\rightarrow$ mở rộng OCP $\rightarrow$ Unit Tests $\rightarrow$ tài liệu UML và \texttt{README.md}).
+\end{itemize}
+
+\chapter{Kết luận}
+Hệ thống Quản lý Nhà thuốc đã hoàn thiện đầy đủ quy trình phân tích, thiết kế và cài đặt theo chuẩn Lập trình hướng đối tượng. Việc kết hợp kiến trúc phân tầng 4 lớp với các mẫu thiết kế Observer, Strategy và Builder giúp hệ thống đảm bảo an toàn nghiệp vụ dược phẩm (FEFO, kiểm soát đơn thuốc, tự động cách ly lô quá hạn), đồng thời dễ dàng bảo trì, mở rộng và kiểm thử độc lập.
+
+\end{document}
