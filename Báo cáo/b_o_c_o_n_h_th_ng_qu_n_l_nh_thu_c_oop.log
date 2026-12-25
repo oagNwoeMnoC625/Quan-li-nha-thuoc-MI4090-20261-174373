@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.18)  22 DEC 2026 01:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.18)  25 DEC 2026 18:05
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -608,326 +608,291 @@ Underfull \hbox (badness 10000) in paragraph at lines 83--84
  []
 
 
-Overfull \hbox (33.49174pt too wide) in paragraph at lines 83--84
-\T5/cmtt/m/n/12 InventoryService.receiveBatchLot()| 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 84--85
+Underfull \hbox (badness 10000) in paragraph at lines 85--86
 []\T5/cmtt/m/n/12 handleExpiryScan() $\OMS/cmsy/m/n/12 !$
  []
 
 
-Overfull \hbox (58.18571pt too wide) in paragraph at lines 84--85
-\T5/cmtt/m/n/12 InventoryService.scanExpiringBatches()| 
- []
-
-
-Underfull \hbox (badness 2443) in paragraph at lines 85--85
+Underfull \hbox (badness 2443) in paragraph at lines 87--87
 []\T5/cmr/m/n/12 (+20) D÷ñc s¾, Nh 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 85--86
+Underfull \hbox (badness 10000) in paragraph at lines 87--88
 []\T5/cmtt/m/n/12 handleQuarantineAndTrace()
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 85--86
+Underfull \hbox (badness 10000) in paragraph at lines 87--88
 \OMS/cmsy/m/n/12 !$ \T5/cmtt/m/n/12 quarantineBatch()\T5/cmr/m/n/12 (+20) ,
  []
 
 
-Overfull \hbox (72.7913pt too wide) in paragraph at lines 76--88
+Overfull \hbox (72.7913pt too wide) in paragraph at lines 76--90
  [][] 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 101--101
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 103--103
 []\T5/cmtt/m/n/12 Medicine \T5/cmr/m/it/12 (+20) (ab-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 101--101
+Underfull \hbox (badness 10000) in paragraph at lines 103--103
 []\T5/cmtt/m/n/12 medicineId\T5/cmr/m/n/12 (+20) , \T5/cmtt/m/n/12 name\T5/cmr/
 m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 101--101
+Underfull \hbox (badness 10000) in paragraph at lines 103--103
 \T5/cmtt/m/n/12 activeIngredient\T5/cmr/m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 101--101
+Underfull \hbox (badness 10000) in paragraph at lines 103--103
 \T5/cmtt/m/n/12 unitPrice\T5/cmr/m/n/12 (+20) ,
  []
 
 
-Overfull \hbox (26.73067pt too wide) in paragraph at lines 102--102
-[]\T5/cmtt/m/n/12 PrescriptionMedicine| 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 102--102
-[]\T5/cmtt/m/n/12 restrictedLevel\T5/cmr/m/n/12 (+20) ,
- []
-
-
-Overfull \hbox (5.41702pt too wide) in paragraph at lines 102--102
-\T5/cmtt/m/n/12 requiresDoctorSignature| 
+Underfull \hbox (badness 10000) in paragraph at lines 104--104
+[]\T5/cmtt/m/n/12 Prescription
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 104--104
+[]\T5/cmtt/m/n/12 restrictedLevel\T5/cmr/m/n/12 (+20) ,
+ []
+
+
+Overfull \hbox (5.41702pt too wide) in paragraph at lines 104--104
+\T5/cmtt/m/n/12 requiresDoctorSignature| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 106--106
 []\T5/cmtt/m/n/12 supplierId\T5/cmr/m/n/12 (+20) , \T5/cmtt/m/n/12 name\T5/cmr/
 m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 104--104
+Underfull \hbox (badness 10000) in paragraph at lines 106--106
 \T5/cmtt/m/n/12 licenseNumber\T5/cmr/m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 104--104
+Underfull \hbox (badness 10000) in paragraph at lines 106--106
 \T5/cmtt/m/n/12 contactPhone\T5/cmr/m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 105--105
+Underfull \hbox (badness 10000) in paragraph at lines 107--107
 []\T5/cmtt/m/n/12 batchNumber\T5/cmr/m/n/12 (+20) , \T5/cmtt/m/n/12 medicine\T5
 /cmr/m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 105--105
+Underfull \hbox (badness 10000) in paragraph at lines 107--107
 \T5/cmtt/m/n/12 supplier\T5/cmr/m/n/12 (+20) , \T5/cmtt/m/n/12 expiryDate\T5/cm
 r/m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 105--105
+Underfull \hbox (badness 10000) in paragraph at lines 107--107
 \T5/cmtt/m/n/12 quantityAvailable\T5/cmr/m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 106--106
+Underfull \hbox (badness 10000) in paragraph at lines 108--108
 []\T5/cmtt/m/n/12 patientId\T5/cmr/m/n/12 (+20) , \T5/cmtt/m/n/12 fullName\T5/c
 mr/m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 106--106
+Underfull \hbox (badness 10000) in paragraph at lines 108--108
 \T5/cmtt/m/n/12 phoneNumber\T5/cmr/m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 106--106
+Underfull \hbox (badness 10000) in paragraph at lines 108--108
 \T5/cmtt/m/n/12 insuranceCode\T5/cmr/m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 107--107
+Underfull \hbox (badness 10000) in paragraph at lines 109--109
 []\T5/cmtt/m/n/12 staffId\T5/cmr/m/n/12 (+20) , \T5/cmtt/m/n/12 fullName\T5/cmr
 /m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 108--108
+Underfull \hbox (badness 10000) in paragraph at lines 110--110
 []\T5/cmtt/m/n/12 prescriptionId\T5/cmr/m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 108--108
+Underfull \hbox (badness 10000) in paragraph at lines 110--110
 \T5/cmtt/m/n/12 prescribedMedIds\T5/cmr/m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 109--109
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
 []\T5/cmtt/m/n/12 invoiceId\T5/cmr/m/n/12 (+20) , \T5/cmtt/m/n/12 createdAt\T5/
 cmr/m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 109--109
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
 \T5/cmtt/m/n/12 pharmacist\T5/cmr/m/n/12 (+20) , \T5/cmtt/m/n/12 patient\T5/cmr
 /m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 109--109
+Underfull \hbox (badness 10000) in paragraph at lines 111--111
 \T5/cmtt/m/n/12 prescription\T5/cmr/m/n/12 (+20) , \T5/cmtt/m/n/12 items\T5/cmr
 /m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 110--110
+Underfull \hbox (badness 10000) in paragraph at lines 112--112
 []\T5/cmtt/m/n/12 batchLot\T5/cmr/m/n/12 (+20) , \T5/cmtt/m/n/12 quantity\T5/cm
 r/m/n/12 (+20) ,
  []
 
 
-Overfull \hbox (60.7913pt too wide) in paragraph at lines 97--113
+Overfull \hbox (60.7913pt too wide) in paragraph at lines 99--115
  [][] 
  []
 
 
-LaTeX Warning: Float too large for page by 29.78513pt on input line 113.
+LaTeX Warning: Float too large for page by 29.78513pt on input line 115.
 
-[3]
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
-Overfull \hbox (40.28456pt too wide) in paragraph at lines 118--119
+Overfull \hbox (40.28456pt too wide) in paragraph at lines 120--121
 []\T5/cmr/bx/n/12 (-20) BR01 (Kiºm so¡t thuèc k¶ ^^_ìn): \T5/cmtt/m/n/12 Prescr
 iptionMedicine.validateSale()
  []
 
 
-Overfull \hbox (25.32501pt too wide) in paragraph at lines 119--120
+Overfull \hbox (25.32501pt too wide) in paragraph at lines 121--122
 \T5/cmr/m/n/12 (-20) kiºm tra sè l÷ñng mua ph£i d÷ìng v  khæng v÷ñt qu¡ \T5/cmt
 t/m/n/12 maxQtyPerTransaction\T5/cmr/m/n/12 (-20) . 
  []
 
-
-Overfull \hbox (10.98792pt too wide) in paragraph at lines 122--123
+[3]
+Overfull \hbox (10.98792pt too wide) in paragraph at lines 124--125
 []\T5/cmr/bx/n/12 (-20) BR05 (^^^i·u ki»n nhªp kho): \T5/cmtt/m/n/12 InventoryS
 ervice.receiveBatchLot()
- []
-
-
-Overfull \hbox (52.19824pt too wide) in paragraph at lines 123--124
-[]\T5/cmr/bx/n/12 (-20) BR06 (C£nh b¡o cªn h¤n & Tü ^^_ëng c¡ch ly): \T5/cmtt/m
-/n/12 BatchLot.evaluateExpiry()
- []
-
-
-Overfull \hbox (41.41pt too wide) in paragraph at lines 124--125
-[]\T5/cmr/bx/n/12 (-20) BR07 (^^^ìn thuèc ch¿ c§p ph¡t mët l¦n): \T5/cmtt/m/n/1
-2 SalesInvoice.Builder.build()
  []
 
 [4] [5] [6]
 Ch\uhorn \ohorn ng 2.
 
-Overfull \hbox (35.97098pt too wide) in paragraph at lines 149--149
-[]\T5/cmtt/m/n/12 |-- config/            # Cau hinh ngoai (app.conf / appsettin
-gs.json)[] 
+Overfull \hbox (17.4505pt too wide) in paragraph at lines 151--151
+[]\T5/cmtt/m/n/12 |-- config/         # Cau hinh ngoai (app.conf / appsettings.
+json)[] 
  []
 
 
-Overfull \hbox (66.83844pt too wide) in paragraph at lines 149--149
-[]\T5/cmtt/m/n/12 |-- ui/                # Tang 1: ConsoleUI, PharmacyControlle
-r (try-catch)[] 
+Overfull \hbox (48.31796pt too wide) in paragraph at lines 151--151
+[]\T5/cmtt/m/n/12 |-- ui/             # Tang 1: ConsoleUI, PharmacyController (
+try-catch)[] 
  []
 
 
-Overfull \hbox (42.14447pt too wide) in paragraph at lines 149--149
-[]\T5/cmtt/m/n/12 |-- domain/            # Tang 3: Doc lap hoan toan (0 phu thu
-oc ngoai)[] 
+Overfull \hbox (23.624pt too wide) in paragraph at lines 151--151
+[]\T5/cmtt/m/n/12 |-- domain/         # Tang 3: Doc lap hoan toan (0 phu thuoc 
+ngoai)[] 
  []
 
 
-Overfull \hbox (128.57336pt too wide) in paragraph at lines 149--149
-[]\T5/cmtt/m/n/12 |   |-- model/         # Medicine, BatchLot, Supplier, Prescr
-iption, SalesInvoice...[] 
+Overfull \hbox (110.05289pt too wide) in paragraph at lines 151--151
+[]\T5/cmtt/m/n/12 |   |-- model/      # Medicine, BatchLot, Supplier, Prescript
+ion, SalesInvoice...[] 
  []
 
 
-Overfull \hbox (97.7059pt too wide) in paragraph at lines 149--149
-[]\T5/cmtt/m/n/12 |   |-- observer/      # ExpiryAlertManager, ExpiryObserver, 
-Concrete Observers[] 
+Overfull \hbox (79.18542pt too wide) in paragraph at lines 151--151
+[]\T5/cmtt/m/n/12 |   |-- observer/   # ExpiryAlertManager, ExpiryObserver, Con
+crete Observers[] 
  []
 
 
-Overfull \hbox (85.35892pt too wide) in paragraph at lines 149--149
-[]\T5/cmtt/m/n/12 |   `-- strategy/      # StockAllocationStrategy (FEFO/FIFO),
- PricingStrategy[] 
+Overfull \hbox (66.83844pt too wide) in paragraph at lines 151--151
+[]\T5/cmtt/m/n/12 |   `-- strategy/   # StockAllocationStrategy (FEFO/FIFO), Pr
+icingStrategy[] 
  []
 
 
-Overfull \hbox (60.66495pt too wide) in paragraph at lines 149--149
-[]\T5/cmtt/m/n/12 |-- repository/        # Tang 4: BatchRepository, InvoiceRepo
-sitory (DIP)[] 
+Overfull \hbox (42.14447pt too wide) in paragraph at lines 151--151
+[]\T5/cmtt/m/n/12 |-- repository/     # Tang 4: BatchRepository, InvoiceReposit
+ory (DIP)[] 
  []
 
 [7
 
 ]
-Overfull \hbox (65.88434pt too wide) in paragraph at lines 155--156
+Overfull \hbox (65.88434pt too wide) in paragraph at lines 157--158
 []\T5/cmr/bx/n/12 (-20) Thüc thi (Re-al-iza-tion): \T5/cmr/m/n/12 (-20) C¡c lîp
  \T5/cmtt/m/n/12 FEFOStrategy\T5/cmr/m/n/12 (-20) , \T5/cmtt/m/n/12 FIFOStrateg
 y\T5/cmr/m/n/12 (-20) , \T5/cmtt/m/n/12 StandardPricing\T5/cmr/m/n/12 (-20) ,
  []
 
 
-Overfull \hbox (9.05386pt too wide) in paragraph at lines 155--156
+Overfull \hbox (9.05386pt too wide) in paragraph at lines 157--158
 \T5/cmtt/m/n/12 InsurancePricing\T5/cmr/m/n/12 (-20) , \T5/cmtt/m/n/12 ConsoleA
 lertObserver\T5/cmr/m/n/12 (-20) , \T5/cmtt/m/n/12 AutoQuarantineObserver
  []
 
 
-Overfull \hbox (30.75578pt too wide) in paragraph at lines 157--158
+Overfull \hbox (30.75578pt too wide) in paragraph at lines 159--160
 []\T5/cmr/bx/n/12 (-20) K¸t tªp (Ag-gre-ga-tion): \T5/cmtt/m/n/12 ExpiryAlertMa
 nager \T5/cmr/m/n/12 (-20) (1) tªp hñp \T5/cmtt/m/n/12 ExpiryObserver
  []
 
 
-Overfull \hbox (37.98831pt too wide) in paragraph at lines 158--159
+Overfull \hbox (37.98831pt too wide) in paragraph at lines 160--161
 \T5/cmtt/m/n/12 SalesService \T5/cmr/m/n/12 (-20) phö thuëc v o giao di»n \T5/c
 mtt/m/n/12 BatchRepository\T5/cmr/m/n/12 (-20) , \T5/cmtt/m/n/12 InvoiceReposit
 ory
  []
 
 
-Overfull \hbox (148.76756pt too wide) in paragraph at lines 166--167
-[]\T5/cmtt/m/n/12 PharmacyController.handleCreateInvoice() \T5/cmr/m/n/12 (-20)
- chuyºn l»nh sang \T5/cmtt/m/n/12 SalesService.createInvoice()\T5/cmr/m/n/12 (-
-20) . 
+Overfull \hbox (13.27887pt too wide) in paragraph at lines 170--171
+\T5/cmtt/m/n/12 BatchLot.deductStock() \T5/cmr/m/n/12 (-20) v  l÷u cªp nhªt qua
+ \T5/cmtt/m/n/12 BatchRepository.save()\T5/cmr/m/n/12 (-20) . 
  []
 
 
-Overfull \hbox (93.79672pt too wide) in paragraph at lines 168--169
-[]\T5/cmr/m/n/12 (-20) Gåi \T5/cmtt/m/n/12 InventoryService.allocateAndDeduct()
- \T5/cmr/m/n/12 (-20) õy quy·n cho \T5/cmtt/m/n/12 FEFOStrategy.allocate()
- []
-
-
-Overfull \hbox (11.75801pt too wide) in paragraph at lines 169--170
+Overfull \hbox (11.75801pt too wide) in paragraph at lines 171--172
 []\T5/cmr/m/n/12 (-20) Khði t¤o hâa ^^_ìn qua \T5/cmtt/m/n/12 SalesInvoice.Buil
 der\T5/cmr/m/n/12 (-20) , ¡p döng \T5/cmtt/m/n/12 PricingStrategy
  []
 
-
-Overfull \hbox (66.35779pt too wide) in paragraph at lines 169--170
-\T5/cmr/m/n/12 (-20) (\T5/cmtt/m/n/12 StandardPricing \T5/cmr/m/n/12 (-20) ho°c
- \T5/cmtt/m/n/12 InsurancePricing\T5/cmr/m/n/12 (-20) ), khâa ^^_ìn thuèc (\T5/
-cmtt/m/n/12 markAsDispensed()\T5/cmr/m/n/12 (-20) ),
- []
-
 [8]
-Overfull \hbox (200.3846pt too wide) in paragraph at lines 174--175
+Overfull \hbox (38.95493pt too wide) in paragraph at lines 176--177
 []\T5/cmr/m/n/12 (-20) D÷ñc s¾ ho°c bë lªp làch k½ch ho¤t \T5/cmtt/m/n/12 handl
-eExpiryScan() $\OMS/cmsy/m/n/12 !$ \T5/cmtt/m/n/12 InventoryService.scanExpirin
-gBatches(today)\T5/cmr/m/n/12 (-20) . 
+eExpiryScan() $\OMS/cmsy/m/n/12 !$ \T5/cmtt/m/n/12 InventoryService.
  []
 
 
-Overfull \hbox (9.68857pt too wide) in paragraph at lines 175--176
+Overfull \hbox (9.68857pt too wide) in paragraph at lines 177--178
 []\T5/cmr/m/n/12 (-20) Duy»t to n bë \T5/cmtt/m/n/12 BatchLot \T5/cmr/m/n/12 (-
 20) cán tçn kho l§y tø \T5/cmtt/m/n/12 BatchRepository.findAll()
  []
 
 
-Overfull \hbox (4.50868pt too wide) in paragraph at lines 176--177
+Overfull \hbox (4.50868pt too wide) in paragraph at lines 178--179
 []\T5/cmr/m/n/12 (-20) N¸u ph¡t hi»n læ cªn h¤n ho°c ^^_¢ h¸t h¤n (BR06), t¤o \
 T5/cmtt/m/n/12 ExpiryAlertEvent
  []
 
 
-Overfull \hbox (37.50703pt too wide) in paragraph at lines 177--178
+Overfull \hbox (37.50703pt too wide) in paragraph at lines 179--180
 \T5/cmr/m/n/12 (-20) c£nh b¡o t¤i qu¦y v  \T5/cmtt/m/n/12 AutoQuarantineObserve
 r \T5/cmr/m/n/12 (-20) tü ^^_ëng gåi \T5/cmtt/m/n/12 lot.quarantine()
  []
@@ -935,77 +900,77 @@ r \T5/cmr/m/n/12 (-20) tü ^^_ëng gåi \T5/cmtt/m/n/12 lot.quarantine()
 [9]
 Ch\uhorn \ohorn ng 3.
 
-Underfull \hbox (badness 10000) in paragraph at lines 191--191
+Underfull \hbox (badness 10000) in paragraph at lines 193--193
 []\T5/cmr/bx/n/12 (+20) Th nh ph¦n trong
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 193--193
+Underfull \hbox (badness 10000) in paragraph at lines 195--195
 []\T5/cmr/bx/n/12 (+20) Observer
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 193--193
+Underfull \hbox (badness 10000) in paragraph at lines 195--195
 []\T5/cmr/m/n/12 (+20) Subject:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 193--193
+Underfull \hbox (badness 10000) in paragraph at lines 195--195
 \T5/cmr/m/n/12 (+20) Con-crete:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 193--193
+Underfull \hbox (badness 10000) in paragraph at lines 195--195
 \T5/cmtt/m/n/12 ConsoleAlertObserver\T5/cmr/m/n/12 (+20) ,
  []
 
 
-Overfull \hbox (4.93399pt too wide) in paragraph at lines 193--193
+Overfull \hbox (4.93399pt too wide) in paragraph at lines 195--195
 \T5/cmtt/m/n/12 AutoQuarantineObserver| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 194--194
+Underfull \hbox (badness 10000) in paragraph at lines 196--196
 []\T5/cmr/bx/n/12 (+20) Strategy
  []
 
 
-Overfull \hbox (11.10748pt too wide) in paragraph at lines 194--194
+Overfull \hbox (11.10748pt too wide) in paragraph at lines 196--196
 []\T5/cmtt/m/n/12 StockAllocationStrategy
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 194--194
+Underfull \hbox (badness 10000) in paragraph at lines 196--196
 \T5/cmr/m/n/12 (+20) (\T5/cmtt/m/n/12 FEFOStrategy\T5/cmr/m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 194--194
+Underfull \hbox (badness 10000) in paragraph at lines 196--196
 \T5/cmtt/m/n/12 FIFOStrategy\T5/cmr/m/n/12 (+20) );
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 194--194
+Underfull \hbox (badness 10000) in paragraph at lines 196--196
 \T5/cmtt/m/n/12 PricingStrategy
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 194--194
+Underfull \hbox (badness 10000) in paragraph at lines 196--196
 \T5/cmr/m/n/12 (+20) (\T5/cmtt/m/n/12 StandardPricing\T5/cmr/m/n/12 (+20) ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 195--195
+Underfull \hbox (badness 10000) in paragraph at lines 197--197
 []\T5/cmr/bx/n/12 (+20) Builder
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 195--195
+Underfull \hbox (badness 10000) in paragraph at lines 197--197
 []\T5/cmtt/m/n/12 SalesInvoice.Builder
  []
 
 
-Overfull \hbox (60.79132pt too wide) in paragraph at lines 189--198
+Overfull \hbox (60.79132pt too wide) in paragraph at lines 191--200
  [][] 
  []
 
@@ -1013,19 +978,19 @@ Overfull \hbox (60.79132pt too wide) in paragraph at lines 189--198
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 
-Overfull \hbox (0.65938pt too wide) in paragraph at lines 200--200
+Overfull \hbox (0.65938pt too wide) in paragraph at lines 202--202
 []\T5/cmr/bx/n/17.28 (-20) Thüc h nh mð rëng t½nh n«ng theo nguy¶n
  []
 
 
-Overfull \hbox (31.79436pt too wide) in paragraph at lines 204--205
+Overfull \hbox (31.79436pt too wide) in paragraph at lines 206--207
 []\T5/cmr/bx/n/12 (-20) Mð rëng ch½nh s¡ch gi¡: \T5/cmr/m/n/12 (-20) T¤o lîp \T
 5/cmtt/m/n/12 MemberPricing \T5/cmr/m/n/12 (-20) thüc thi \T5/cmtt/m/n/12 Prici
 ngStrategy
  []
 
 
-Overfull \hbox (9.3347pt too wide) in paragraph at lines 209--210
+Overfull \hbox (9.3347pt too wide) in paragraph at lines 211--212
 []\T5/cmr/bx/n/12 (-20) ^^^âng gâi (En-cap-su-la-tion): \T5/cmr/m/n/12 (-20) Th
 uëc t½nh nh¤y c£m (\T5/cmtt/m/n/12 quantityAvailable\T5/cmr/m/n/12 (-20) ,
  []
@@ -1033,7 +998,7 @@ uëc t½nh nh¤y c£m (\T5/cmtt/m/n/12 quantityAvailable\T5/cmr/m/n/12 (-20) ,
 [10
 
 ]
-Overfull \hbox (6.19312pt too wide) in paragraph at lines 211--212
+Overfull \hbox (6.19312pt too wide) in paragraph at lines 213--214
 \T5/cmr/m/n/12 (-20) (\T5/cmtt/m/n/12 ExpiryObserver\T5/cmr/m/n/12 (-20) , \T5/
 cmtt/m/n/12 PricingStrategy\T5/cmr/m/n/12 (-20) , \T5/cmtt/m/n/12 StockAllocati
 onStrategy\T5/cmr/m/n/12 (-20) ) ^^_÷ñc
@@ -1042,60 +1007,13 @@ onStrategy\T5/cmr/m/n/12 (-20) ) ^^_÷ñc
 [11]
 Ch\uhorn \ohorn ng 4.
 
-Overfull \hbox (116.15472pt too wide) in paragraph at lines 219--220
-\T5/cmr/m/n/12 (-20) To n bë tham sè vªn h nh (\T5/cmtt/m/n/12 data.dir\T5/cmr/
-m/n/12 (-20) , \T5/cmtt/m/n/12 expiry.warning.days = 30\T5/cmr/m/n/12 (-20) , \
-T5/cmtt/m/n/12 import.min.shelf.life.days
- []
-
-
-Overfull \hbox (0.57964pt too wide) in paragraph at lines 219--220
-\T5/cmr/m/n/12 (-20) ngo i (\T5/cmtt/m/n/12 config/app.conf \T5/cmr/m/n/12 (-20
-) ho°c \T5/cmtt/m/n/12 appsettings.json\T5/cmr/m/n/12 (-20) ) v  ^^_åc qua lîp 
-\T5/cmtt/m/n/12 AppConfig\T5/cmr/m/n/12 (-20) ,
- []
-
-
-Overfull \hbox (40.8029pt too wide) in paragraph at lines 219--220
-\T5/cmr/m/n/12 (-20) khæng g¡n cùng ^^_÷íng d¨n tuy»t ^^_èi. H» thèng ngo¤i l» 
-ph¥n c§p (\T5/cmtt/m/n/12 PharmacyException\T5/cmr/m/n/12 (-20) ,
- []
-
-
-Overfull \hbox (81.55759pt too wide) in paragraph at lines 219--220
-\T5/cmtt/m/n/12 InvalidPrescriptionException\T5/cmr/m/n/12 (-20) , \T5/cmtt/m/n
-/12 InsufficientStockException\T5/cmr/m/n/12 (-20) , \T5/cmtt/m/n/12 DataStorag
-eException\T5/cmr/m/n/12 (-20) )
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 230--230
+Underfull \hbox (badness 10000) in paragraph at lines 234--234
 []\T5/cmr/bx/n/12 (+20) M¢
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 232--233
-[]\T5/cmr/m/n/12 (+20) L÷u th nh cæng,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 233--234
-[]\T5/cmr/m/n/12 (+20) N²m
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 234--235
-[]\T5/cmr/m/n/12 (+20) N²m
- []
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 236--237
-[]\T5/cmr/m/n/12 (+20) N²m
- []
-
-
-Overfull \hbox (41.97495pt too wide) in paragraph at lines 236--237
-\T5/cmtt/m/n/12 InvalidPrescriptionException| 
+[]\T5/cmr/m/n/12 (+20) L÷u th nh cæng,
  []
 
 
@@ -1104,22 +1022,42 @@ Underfull \hbox (badness 10000) in paragraph at lines 237--238
  []
 
 
-Overfull \hbox (41.97495pt too wide) in paragraph at lines 237--238
-\T5/cmtt/m/n/12 InvalidPrescriptionException| 
+Underfull \hbox (badness 10000) in paragraph at lines 238--239
+[]\T5/cmr/m/n/12 (+20) N²m
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 241--241
+Underfull \hbox (badness 10000) in paragraph at lines 240--241
+[]\T5/cmr/m/n/12 (+20) N²m
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 240--241
+\T5/cmtt/m/n/12 InvalidPrescription
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 241--242
+[]\T5/cmr/m/n/12 (+20) N²m
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 241--242
+\T5/cmtt/m/n/12 InvalidPrescription
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 245--245
 []\T5/cmr/m/n/12 (+20) Thanh to¡n hâa ^^_ìn vîi
  []
 
 
-Underfull \hbox (badness 1360) in paragraph at lines 241--242
+Underfull \hbox (badness 1360) in paragraph at lines 245--246
 []\T5/cmr/m/n/12 (+20) Têng thanh to¡n b¬ng
  []
 
 
-Overfull \hbox (72.7913pt too wide) in paragraph at lines 228--244
+Overfull \hbox (72.7913pt too wide) in paragraph at lines 232--248
  [][] 
  []
 
@@ -1128,35 +1066,27 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [12
 
-] [13]
+] [13] [14]
 Ch\uhorn \ohorn ng 5.
-[14
+[15
 
 ] (b_o_c_o_n_h_th_ng_qu_n_l_nh_thu_c_oop.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-08-10>
  ***********
-
-
-Package rerunfilecheck Warning: File `b_o_c_o_n_h_th_ng_qu_n_l_nh_thu_c_oop.out
-' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `b_o_c_o_n_h_th_ng_qu_n_l_nh_thu_c_o
-op.out':
-(rerunfilecheck)             Before: D41D8CD98F00B204E9800998ECF8427E;0
-(rerunfilecheck)             After:  77DB42E438EC7A0BAF786249A7E522A5;5740.
+Package rerunfilecheck Info: File `b_o_c_o_n_h_th_ng_qu_n_l_nh_thu_c_oop.out' h
+as not changed.
+(rerunfilecheck)             Checksum: 77DB42E438EC7A0BAF786249A7E522A5;5740.
  ) 
 Here is how much of TeX's memory you used:
- 11618 strings out of 467441
- 184624 string characters out of 5409048
- 640833 words of memory out of 5000000
- 40617 multiletter control sequences out of 15000+600000
- 644145 words of font info for 124 fonts, out of 8000000 for 9000
+ 11638 strings out of 467441
+ 184874 string characters out of 5409048
+ 641847 words of memory out of 5000000
+ 40638 multiletter control sequences out of 15000+600000
+ 644096 words of font info for 123 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,10n,79p,1036b,594s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,10n,79p,1036b,599s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\ad\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm120
 0.pk><C:/Users/ad/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
 cmmi12.pfb><C:/Users/ad/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfon
@@ -1166,10 +1096,10 @@ tex/vnr/vnbx12.pfb><C:/Users/ad/AppData/Local/Programs/MiKTeX/fonts/type1/vntex
 /vnr/vnr12.pfb><C:/Users/ad/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr
 /vnti12.pfb><C:/Users/ad/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vn
 tt12.pfb>
-Output written on b_o_c_o_n_h_th_ng_qu_n_l_nh_thu_c_oop.pdf (15 pages, 153203 b
+Output written on b_o_c_o_n_h_th_ng_qu_n_l_nh_thu_c_oop.pdf (16 pages, 163606 b
 ytes).
 PDF statistics:
- 184 PDF objects out of 1000 (max. 8388607)
- 58 named destinations out of 1000 (max. 500000)
- 28673 words of extra memory for PDF output out of 29859 (max. 10000000)
+ 249 PDF objects out of 1000 (max. 8388607)
+ 59 named destinations out of 1000 (max. 500000)
+ 28833 words of extra memory for PDF output out of 29859 (max. 10000000)
 

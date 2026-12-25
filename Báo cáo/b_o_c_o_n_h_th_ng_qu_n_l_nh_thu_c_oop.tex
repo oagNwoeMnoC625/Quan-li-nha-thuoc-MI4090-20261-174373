@@ -80,8 +80,10 @@ Hệ thống gồm 13 Use-Case trong biên giới \textit{Hệ thống Quản l�
 UC01 & Tra cứu thuốc \& tồn kho theo lô & Dược sĩ, Bệnh nhân & \texttt{getAllMedicines()}, \texttt{getAllBatches()} $\rightarrow$ \texttt{BatchRepository.findAll()} \\
 UC02 & Đăng ký đơn thuốc bác sĩ & Bệnh nhân, Dược sĩ & \texttt{handleRegisterPrescription()} $\rightarrow$ khởi tạo \texttt{Prescription} \\
 UC03 (+04, 05, 06) & Bán thuốc \& Lập hóa đơn (FEFO + BHYT) & Dược sĩ, Bệnh nhân & \texttt{handleCreateInvoice()} $\rightarrow$ \texttt{SalesService.createInvoice()}, \texttt{FEFOStrategy} \\
-UC07 (+08) & Nhập lô thuốc mới \& Kiểm tra NCC & Dược sĩ, Nhà cung cấp & \texttt{handleReceiveBatch()} $\rightarrow$ \texttt{InventoryService.receiveBatchLot()} \\
-UC09 & Quét hạn sử dụng \& Cảnh báo & Dược sĩ / Scheduler & \texttt{handleExpiryScan()} $\rightarrow$ \texttt{InventoryService.scanExpiringBatches()} \\
+UC07 (+08) & Nhập lô thuốc mới \& Kiểm tra NCC & Dược sĩ, Nhà cung cấp & \texttt{handleReceiveBatch()} $\rightarrow$ \texttt{InventoryService.}\\
+ & & & \texttt{receiveBatchLot()} \\
+UC09 & Quét hạn sử dụng \& Cảnh báo & Dược sĩ / Scheduler & \texttt{handleExpiryScan()} $\rightarrow$ \texttt{InventoryService.}\\ 
+ & & &\texttt{scanExpiringBatches()} \\
 UC10 (+13) & Cách ly lô lỗi \& Truy xuất hóa đơn & Dược sĩ, Nhà cung cấp & \texttt{handleQuarantineAndTrace()} $\rightarrow$ \texttt{quarantineBatch()}, \texttt{findByBatchNumber()} \\
 \bottomrule
 \end{tabular}
@@ -99,7 +101,7 @@ Tầng mô hình miền gồm 10 lớp thực thể và 1 kiểu liệt kê tr�
 \textbf{Lớp thực thể} & \textbf{Thuộc tính (\texttt{private})} & \textbf{Ý nghĩa thực tế} \\
 \midrule
 \texttt{Medicine} \textit{(abstract)} & \texttt{medicineId}, \texttt{name}, \texttt{activeIngredient}, \texttt{unitPrice}, \texttt{minStockThreshold} & Định danh mặt hàng dược phẩm, hoạt chất, giá bán lẻ và ngưỡng cảnh báo thiếu hàng. \\
-\texttt{PrescriptionMedicine} & \texttt{restrictedLevel}, \texttt{requiresDoctorSignature} & Thuốc kê đơn (kháng sinh, kiểm soát đặc biệt) bắt buộc có chỉ định bác sĩ. \\
+\texttt{Prescription} \texttt{Medicine} & \texttt{restrictedLevel}, \texttt{requiresDoctorSignature} & Thuốc kê đơn (kháng sinh, kiểm soát đặc biệt) bắt buộc có chỉ định bác sĩ. \\
 \texttt{OTCMedicine} & \texttt{maxQtyPerTransaction} & Thuốc không kê đơn, giới hạn số lượng mua tối đa mỗi giao dịch. \\
 \texttt{Supplier} & \texttt{supplierId}, \texttt{name}, \texttt{licenseNumber}, \texttt{contactPhone}, \texttt{licenseActive} & Hồ sơ pháp lý (GDP/GSP) và trạng thái hiệu lực của đối tác cung ứng. \\
 \texttt{BatchLot} & \texttt{batchNumber}, \texttt{medicine}, \texttt{supplier}, \texttt{expiryDate}, \texttt{quantityAvailable}, \texttt{importPrice}, \texttt{status} & Thực thể trung tâm đại diện từng lô nhập thực tế gắn hạn dùng và tồn khả dụng. \\
@@ -120,8 +122,8 @@ Các quy tắc nghiệp vụ được cài đặt trực tiếp vào phương th
     \item \textbf{BR03 (Khóa xuất lô không hợp lệ):} \texttt{BatchLot.deductStock()} chỉ cho phép trừ kho khi trạng thái là \texttt{AVAILABLE} hoặc \texttt{NEAR\_EXPIRY}, còn tồn kho và chưa quá \texttt{expiryDate}; cấm xuất lô \texttt{EXPIRED} hoặc \texttt{QUARANTINED}.
     \item \textbf{BR04 (Ưu tiên xuất kho theo FEFO):} \texttt{FEFOStrategy.allocate()} lọc lô khả dụng, sắp xếp tăng dần theo \texttt{expiryDate} và trừ từ lô cận hạn nhất trước.
     \item \textbf{BR05 (Điều kiện nhập kho):} \texttt{InventoryService.receiveBatchLot()} chỉ chấp nhận lô khi \texttt{Supplier.isLicenseActive()} đúng và hạn dùng còn lại đạt tối thiểu \texttt{import.min.shelf.life.days} (mặc định 60 ngày).
-    \item \textbf{BR06 (Cảnh báo cận hạn \& Tự động cách ly):} \texttt{BatchLot.evaluateExpiry()} chuyển lô sang \texttt{NEAR\_EXPIRY} khi còn $\le 30$ ngày hoặc \texttt{EXPIRED} khi $\le 0$ ngày; \texttt{AutoQuarantineObserver} tự động gọi \texttt{quarantine()} đối với lô quá hạn.
-    \item \textbf{BR07 (Đơn thuốc chỉ cấp phát một lần):} \texttt{SalesInvoice.Builder.build()} gọi \texttt{Prescription.markAsDispensed()} để khóa đơn thuốc ngay sau khi xuất hóa đơn.
+    \item \textbf{BR06 (Cảnh báo cận hạn \& Tự động cách ly):} \texttt{BatchLot.}\\ \texttt{evaluateExpiry()} chuyển lô sang \texttt{NEAR\_EXPIRY} khi còn $\le 30$ ngày hoặc \texttt{EXPIRED} khi $\le 0$ ngày; \texttt{AutoQuarantineObserver} tự động gọi \texttt{quarantine()} đối với lô quá hạn.
+    \item \textbf{BR07 (Đơn thuốc chỉ cấp phát một lần):} \texttt{SalesInvoice.Builder.}\\ \texttt{build()} gọi \texttt{Prescription.markAsDispensed()} để khóa đơn thuốc ngay sau khi xuất hóa đơn.
     \item \textbf{BR08 (Toàn vẹn \& Truy xuất hóa đơn):} Hóa đơn phải có ít nhất 1 \texttt{InvoiceItem}, giữ cố định đơn giá lúc bán và liên kết trực tiếp số lô \texttt{BatchLot}.
 \end{enumerate}
 
@@ -136,16 +138,16 @@ Hệ thống áp dụng kiến trúc phân tầng 4 lớp với chiều gọi l�
 
 \begin{verbatim}
 QuanLyNhaThuoc/
-|-- config/            # Cau hinh ngoai (app.conf / appsettings.json)
-|-- data/              # Du lieu mau (batches.csv)
-|-- ui/                # Tang 1: ConsoleUI, PharmacyController (try-catch)
-|-- service/           # Tang 2: InventoryService, SalesService
-|-- domain/            # Tang 3: Doc lap hoan toan (0 phu thuoc ngoai)
-|   |-- model/         # Medicine, BatchLot, Supplier, Prescription, SalesInvoice...
-|   |-- observer/      # ExpiryAlertManager, ExpiryObserver, Concrete Observers
-|   `-- strategy/      # StockAllocationStrategy (FEFO/FIFO), PricingStrategy
-|-- repository/        # Tang 4: BatchRepository, InvoiceRepository (DIP)
-`-- tests/             # Bo 10 Unit Tests kiem thu tu dong
+|-- config/         # Cau hinh ngoai (app.conf / appsettings.json)
+|-- data/           # Du lieu mau (batches.csv)
+|-- ui/             # Tang 1: ConsoleUI, PharmacyController (try-catch)
+|-- service/        # Tang 2: InventoryService, SalesService
+|-- domain/         # Tang 3: Doc lap hoan toan (0 phu thuoc ngoai)
+|   |-- model/      # Medicine, BatchLot, Supplier, Prescription, SalesInvoice...
+|   |-- observer/   # ExpiryAlertManager, ExpiryObserver, Concrete Observers
+|   `-- strategy/   # StockAllocationStrategy (FEFO/FIFO), PricingStrategy
+|-- repository/     # Tang 4: BatchRepository, InvoiceRepository (DIP)
+`-- tests/          # Bo 10 Unit Tests kiem thu tu dong
 \end{verbatim}
 
 \section{Thiết kế Sơ đồ lớp (UML Class Diagram) và 5 loại quan hệ OOP}
@@ -163,15 +165,15 @@ Sơ đồ lớp đồng bộ hơn 20 lớp và giao diện giữa tài liệu th
 \textbf{Luồng 1 -- Bán thuốc kê đơn theo FEFO và phát hành hóa đơn (UC03):}
 \begin{enumerate}
     \item Dược sĩ nhập mã bệnh nhân, mã đơn thuốc (nếu có) và giỏ hàng trên \texttt{ConsoleUI}.
-    \item \texttt{PharmacyController.handleCreateInvoice()} chuyển lệnh sang \texttt{SalesService.createInvoice()}.
+    \item \texttt{PharmacyController.handleCreateInvoice()} chuyển lệnh sang\\ \texttt{SalesService.createInvoice()}.
     \item Duyệt từng mặt hàng và gọi đa hình \texttt{Medicine.validateSale(rx, qty, today)}. Nếu vi phạm BR01 hoặc BR02, ném ngoại lệ về Controller xử lý.
-    \item Gọi \texttt{InventoryService.allocateAndDeduct()} ủy quyền cho \texttt{FEFOStrategy.allocate()} chọn các lô còn hạn gần nhất, sau đó gọi \texttt{BatchLot.deductStock()} và lưu cập nhật qua \texttt{BatchRepository.save()}.
-    \item Khởi tạo hóa đơn qua \texttt{SalesInvoice.Builder}, áp dụng \texttt{PricingStrategy} (\texttt{StandardPricing} hoặc \texttt{InsurancePricing}), khóa đơn thuốc (\texttt{markAsDispensed()}), lưu xuống \texttt{InvoiceRepository} và in hóa đơn kèm số lô truy xuất.
+    \item Gọi \texttt{InventoryService.allocateAndDeduct()} ủy quyền cho\\ \texttt{FEFOStrategy.allocate()} chọn các lô còn hạn gần nhất, sau đó gọi \texttt{BatchLot.deductStock()} và lưu cập nhật qua \texttt{BatchRepository.save()}.
+    \item Khởi tạo hóa đơn qua \texttt{SalesInvoice.Builder}, áp dụng \texttt{PricingStrategy} (\texttt{StandardPricing} hoặc \texttt{InsurancePricing}), khóa đơn thuốc\\ (\texttt{markAsDispensed()}), lưu xuống \texttt{InvoiceRepository} và in hóa đơn kèm số lô truy xuất.
 \end{enumerate}
 
 \textbf{Luồng 2 -- Quét hạn sử dụng và cách ly tự động theo Observer (UC09):}
 \begin{enumerate}
-    \item Dược sĩ hoặc bộ lập lịch kích hoạt \texttt{handleExpiryScan()} $\rightarrow$ \texttt{InventoryService.scanExpiringBatches(today)}.
+    \item Dược sĩ hoặc bộ lập lịch kích hoạt \texttt{handleExpiryScan()} $\rightarrow$ \texttt{InventoryService.} \texttt{scanExpiringBatches(today)}.
     \item Duyệt toàn bộ \texttt{BatchLot} còn tồn kho lấy từ \texttt{BatchRepository.findAll()} và gọi \texttt{lot.evaluateExpiry(today, warningDays)}.
     \item Nếu phát hiện lô cận hạn hoặc đã hết hạn (BR06), tạo \texttt{ExpiryAlertEvent} và gọi \texttt{ExpiryAlertManager.notifyAll(event)}.
     \item Kích hoạt song song các bộ lắng nghe: \texttt{ConsoleAlertObserver} hiển thị cảnh báo tại quầy và \texttt{AutoQuarantineObserver} tự động gọi \texttt{lot.quarantine()} nếu lô ở trạng thái \texttt{EXPIRED}.
@@ -215,8 +217,10 @@ Nhờ thiết kế theo Observer và Strategy, việc bổ sung tính năng mớ
 % ==================== PHẦN 4 ====================
 \chapter{Đóng gói, Kiểm thử và Quản lý dự án}
 
+Mã nguồn: \texttt{https://github.com/oagNwoeMnoC625/Quan-li-nha-thuoc}\\ \texttt{-MI4090-20261-174373.git}
+
 \section{Cấu hình ngoài và Xử lý ngoại lệ an toàn}
-Toàn bộ tham số vận hành (\texttt{data.dir}, \texttt{expiry.warning.days = 30}, \texttt{import.min.shelf.life.days = 60}, \texttt{insurance.default.coverage = 0.80}) được tách ra tệp cấu hình ngoài (\texttt{config/app.conf} hoặc \texttt{appsettings.json}) và đọc qua lớp \texttt{AppConfig}, không gán cứng đường dẫn tuyệt đối. Hệ thống ngoại lệ phân cấp (\texttt{PharmacyException}, \texttt{InvalidPrescriptionException}, \texttt{InsufficientStockException}, \texttt{DataStorageException}) được bắt tập trung tại \texttt{PharmacyController}.
+Toàn bộ tham số vận hành (\texttt{data.dir}, \texttt{expiry.warning.days = 30}, \texttt{import.}\\ \texttt{min.shelf.life.days = 60}, \texttt{insurance.default.coverage = 0.80}) được tách ra tệp cấu hình ngoài (\texttt{config/app.conf} hoặc \texttt{appsettings.json}) và đọc qua lớp \texttt{AppConfig}, không gán cứng đường dẫn tuyệt đối. Hệ thống ngoại lệ phân cấp (\texttt{PharmacyException}, \texttt{InvalidPrescriptionException}, \texttt{InsufficientStockException}, \texttt{DataStorageException}) được bắt tập trung tại \texttt{PharmacyController}.
 
 \section{Bộ 10 ca kiểm thử tự động (Unit Tests)}
 Dự án cung cấp dữ liệu mẫu trong \texttt{data/batches.csv} (gồm lô bình thường, lô cận hạn và lô quá hạn) cùng bộ 10 ca kiểm thử tự động bao phủ toàn bộ quy tắc BR01--BR08:
@@ -233,8 +237,8 @@ TC01 & BR05 & Nhập lô hợp lệ (hạn còn > 60 ngày, NCC hợp lệ) & L�
 TC02 & BR05 & Nhập lô có hạn dùng dưới 60 ngày & Ném \texttt{PharmacyException} \\
 TC03 & BR05 & Nhập lô từ NCC có \texttt{licenseActive = false} & Ném \texttt{PharmacyException} \\
 TC04 & BR02 & Mua thuốc OTC hợp lệ không cần đơn \& vượt giới hạn & Hợp lệ khi $\le 5$; ném lỗi khi $> 5$ \\
-TC05 & BR01 & Mua \texttt{PrescriptionMedicine} nhưng thiếu đơn thuốc & Ném \texttt{InvalidPrescriptionException} \\
-TC06 & BR07 & Sử dụng lại đơn thuốc đã cấp phát trước đó & Ném \texttt{InvalidPrescriptionException} \\
+TC05 & BR01 & Mua \texttt{PrescriptionMedicine} nhưng thiếu đơn thuốc & Ném \texttt{InvalidPrescription} \texttt{Exception} \\
+TC06 & BR07 & Sử dụng lại đơn thuốc đã cấp phát trước đó & Ném \texttt{InvalidPrescription} \texttt{Exception} \\
 TC07 & BR04 & Mua 15 đơn vị khi Lô A (cận hạn, 10) \& Lô B (xa hạn, 20) & Rút hết Lô A (\texttt{DEPLETED}), trừ 5 ở Lô B \\
 TC08 & BR06 & Quét kho có 1 lô quá hạn và 1 lô cận hạn & Phát 2 cảnh báo; lô quá hạn tự \texttt{QUARANTINED} \\
 TC09 & BR03, BR08 & Cách ly lô \texttt{L-Q}, truy xuất hóa đơn và thử bán lại & Truy xuất đúng 1 hóa đơn; chặn bán lô \texttt{L-Q} \\
